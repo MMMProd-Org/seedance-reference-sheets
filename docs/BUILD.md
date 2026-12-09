@@ -101,7 +101,10 @@ with `v` is a release tag: if the last one is not exactly `vX.Y.Z`, the run stop
 page with that version (`SD_VERSION`), shown at the top of the page with the date of the last commit
 (`SD_DATE` overrides it), and the smoke test checks both are there.
 After a deploy that brings a new version, the `release` job tags the commit and creates a GitHub
-release with the page built and tested above attached as `seedance-reference-sheets-vX.Y.Z.html`;
+release with the page built and tested above attached as `seedance-reference-sheets-vX.Y.Z.html`,
+and again as `seedance-reference-sheets.html`, so that
+`https://github.com/MMMProd-Org/seedance-reference-sheets/releases/latest/download/seedance-reference-sheets.html`
+always downloads the newest version;
 it runs no code of the repository, since its token can write to it, and a re-run only replaces
 the page. A local build shows the version `version.py` gives for its commit, marked `-pre` (it is not a tag yet), and that
 commit's date. `python version.py --check` runs its own checks.
