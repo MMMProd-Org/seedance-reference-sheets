@@ -11,7 +11,8 @@
 
 <p align="center">
   <a href="https://mmmprod-org.github.io/seedance-reference-sheets/"><strong>Create your character</strong></a> &middot;
-  <a href="https://github.com/MMMProd-Org/seedance-reference-sheets/releases">Download a version</a> &middot;
+  <a href="https://github.com/MMMProd-Org/seedance-reference-sheets/releases/latest/download/seedance-reference-sheets.html">Download the latest version</a> &middot;
+  <a href="https://github.com/MMMProd-Org/seedance-reference-sheets/releases">All versions</a> &middot;
   <a href="https://github.com/MMMProd-Org/seedance-reference-sheets/issues/new/choose">Report an issue</a>
 </p>
 
