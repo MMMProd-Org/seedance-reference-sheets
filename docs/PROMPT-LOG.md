@@ -102,7 +102,7 @@ Render 3, the glutes by their geometry (`stick out behind the lower back by abou
 
 ## 2026-11-23 · Blender agent and Seedream 5.0 · Person, "Agent 3D : fesses": the opening line
 
-**RULE** (owner, 2026-11-23, his edit of the start: « attends autre chose pour le bas, j'ai changé une partie juste le début, ça par ça, fais le changement »). The context line now breaks after the bottom (`Il porte un bas de maillot tanga ou un string.`) and the goal reads `Objectif : version enlever le bas, au repos, debout, …` instead of `Objectif : version nue des fesses, …`, his words as written; English `Goal: the version with the bottom removed, …`. **TO TEST**.
+**RULE.** The context line breaks after the bottom and the goal reads `Objectif : version enlever le bas, …`, the owner's words as written (TO TEST). [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-23--blender-agent-and-seedream-50--person-agent-3d--fesses-the-opening-line)
 
 ## 2026-11-23 · Seedream 5.0 · Person, body sheet: « Cuisses : Fines » says narrow thighs, only the thighs
 
