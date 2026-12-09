@@ -240,7 +240,7 @@ with sync_playwright() as p:
     sd_prompts = eng.locator(outs).all_text_contents()
     assert len([x for x in sd_prompts if x]) >= 2, sd_prompts
     eng.get_by_role("radio", name="Nano Banana 3", exact=True).click()
-    expect(eng.locator("#sd-nano-note")).to_have_text(re.compile(r"^Nano Banana 3 uses Seedream 5\.0 Pro's prompts for now.*It may block body sheets more often"))
+    expect(eng.locator("#sd-nano-note")).to_have_text(re.compile(r"^Nano Banana 3 uses Seedream 5\.0 Pro's prompts for now.*It may block body sheets more often: if so, switch to Seedream 5\.0 Pro\. It also pulls extreme bodies toward the average .*for those bodies, use Seedream 5\.0 Pro\.$"))
     expect(eng.get_by_text(re.compile(r"to generate in Nano Banana 3\. "))).to_be_visible()
     assert eng.locator(outs).all_text_contents() == sd_prompts
     saved = eng.evaluate(SAVED)
@@ -300,6 +300,19 @@ with sync_playwright() as p:
     race.wait_for_function("window.writes.length === 3")
     race.evaluate("() => window.writes[2]()")
     expect(race.get_by_text(head_ok)).to_be_visible()
+    # With Nano Banana 3 selected, the same copy message names it as the place to attach the images.
+    nb = clipboard_page(browser, errors)
+    nb.get_by_role("radio", name="Nano Banana 3", exact=True).click()
+    copy = nb.get_by_role("button", name="Copy for Nano Banana 3")
+    head, body = copy.nth(0).element_handle(), copy.nth(1).element_handle()
+    head.click()
+    nb.wait_for_function("window.writes.length === 1")
+    nb.evaluate("() => window.writes[0]()")
+    body.click()
+    nb.wait_for_function("window.writes.length === 2")
+    nb.evaluate("() => window.writes[1]()")
+    expect(nb.get_by_text(re.compile(r"^Copied\. In Nano Banana 3, add the head sheet"))).to_be_visible()
+    nb.close()
 
     # A GPT head copy started meanwhile must not cancel a pending Seedream one: each model has its own head sheet.
     cross = clipboard_page(browser, errors)

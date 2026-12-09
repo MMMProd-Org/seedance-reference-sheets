@@ -4821,7 +4821,8 @@ for _a, _b in [
     ('''                      ("seedream" === t.model ? "Seedream 5.0" : "GPT Image 2.5") +
                       ". Set up your sheet, then copy the prompts.",''', '''                      sdEngName(t) +
                       ". Set up your sheet, then copy the prompts.",'''),
-    ('''("seedream" === sdModel ? "Seedream 5.0." : "GPT Image 2.5."))''', '''sdEngName(e) + ".")'''),
+    ('''h(sdMsg || sdT("Copié. Colle-le dans ", "Copied. Paste it into ") + ("seedream" === sdModel ? "Seedream 5.0." : "GPT Image 2.5."))''',
+     '''h(sdEngMsg(e, sdMsg) || sdT("Copié. Colle-le dans ", "Copied. Paste it into ") + sdEngName(e) + ".")'''),
     ('''                    value: "seedream" === t.model ? "seedream" : "gpt",
                     onChange: (e) => n((t) => ({ ...t, model: e, modelPick: 1 })),
                     options: [
@@ -4854,8 +4855,8 @@ for _a, _b in [
                       className: "text-sm text-destructive",
                       style: { flexBasis: "100%" },
                       children: sdT(
-                        SD_ENG.nano + " reprend pour l'instant les prompts de " + SD_ENG.seedream + ", ajustés au fil des rendus. Il risque de bloquer plus souvent les planches corps : si une génération est refusée, relance-la telle quelle, ou passe sur " + SD_ENG.seedream + ".",
-                        SD_ENG.nano + " uses " + SD_ENG.seedream + "'s prompts for now, to be adjusted as renders come in. It may block body sheets more often: if a generation is refused, run it again as it is, or switch to " + SD_ENG.seedream + ".",
+                        SD_ENG.nano + " reprend pour l'instant les prompts de " + SD_ENG.seedream + ", ajustés au fil des rendus. Il risque de bloquer plus souvent les planches corps : dans ce cas, passe sur " + SD_ENG.seedream + ". Il ramène aussi les corps extrêmes vers la moyenne (poire très marquée, fessiers très projetés, poitrine tombante, muscles très dessinés) : pour ces corps, utilise " + SD_ENG.seedream + ".",
+                        SD_ENG.nano + " uses " + SD_ENG.seedream + "'s prompts for now, to be adjusted as renders come in. It may block body sheets more often: if so, switch to " + SD_ENG.seedream + ". It also pulls extreme bodies toward the average (a very marked pear shape, very projected glutes, a dropped bust, sharp muscle definition): for those bodies, use " + SD_ENG.seedream + ".",
                       ),
                     }),'''),
 ]:

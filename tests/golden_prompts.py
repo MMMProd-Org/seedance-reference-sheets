@@ -38,7 +38,7 @@ with sync_playwright() as p:
     page.goto(page_path.resolve().as_uri())
 
     prompts, unsupported = {}, set()
-    for model in ["GPT Image 2.6", "Seedream 5.0 Pro"]:
+    for model in ["GPT Image 2.6", "Seedream 5.0 Pro", "Nano Banana 3"]:
         page.get_by_role("radio", name=model, exact=True).click()
         for subject in ["Person", "Animal", "Object"]:
             radio = page.get_by_role("radiogroup", name="Type").get_by_role("radio", name=subject, exact=True)

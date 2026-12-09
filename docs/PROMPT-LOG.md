@@ -12,9 +12,13 @@ Read it before any change (`AGENTS.md`).
 - Do not try again what is marked **DOES NOT WORK** or **REJECTED** without a new reason, written in a new entry.
 - Keep this file under 50,000 bytes and 2,000 lines, each line under 2,000 characters, so that one Read returns it whole (`tests/test_prompt_log_gate.py` checks it). Past that, move the oldest entries, whole, to `docs/PROMPT-LOG-ARCHIVE.md`, and leave one line for each here: its title, its status and its lesson.
 
+## 2026-12-09 · Nano Banana 3 · Interface: the red notice sends extreme bodies to Seedream 5.0 Pro
+
+**RULE** (owner, 2026-12-09, after the two CARA tests: « marche pas »). No prompt change. The Nano Banana 3 notice no longer says to run a refused generation again as it is (review of PR #101); it now says: may block body sheets more often, if so switch to Seedream 5.0 Pro; it also pulls extreme bodies toward the average (a very marked pear shape, very projected glutes, a dropped bust, sharp muscle definition), for those bodies use Seedream 5.0 Pro. Evidence: SIGRID (definition, veins, dropped bust) and CARA (pear shape, glutes, definition, three renders) entries below. The copy messages say « In Nano Banana 3 » instead of « In Seedream » when it is selected.
+
 ## 2026-12-09 · Nano Banana 3 · Person, headless body sheet: an extreme pear shape and its definition dropped
 
-**LEAD** (owner's renders, 2026-12-09, one CARA prompt in both engines: « pour Cara ça va pas du tout … la bonne avec seedream »). CARA (34, 171 cm, 68 kg, `a dramatic pear shape`, hips `about 1.75 times the waist width`, `Extremely large, heavy glutes` `about a hand's width behind the line of the shoulder blades, a deep shelf`, a B to C bust, obliques, V-line, serratus, `Visible veins`, marked cellulite, hard light). Seedream 5.0 Pro: as asked, per the owner. Nano Banana 3: the hips far from 1.75 times the waist, glutes of average size with no shelf or projection in profile; no obliques, serratus, V-line or veins; the bust larger than a B to C; the cellulite as asked. Second body after SIGRID where Nano Banana 3 keeps the fat and the skin and drops the extremes and the definition, toward an average body; both prompts say `deliberately imperfect, not a fitness model`, ALBA, which passes, does not. **TO TEST** in Nano Banana 3, the same hypothesis as SIGRID's: the owner's prompt with only `the most striking feature of her silhouette, deliberately imperfect, not a fitness model, not a 3D character.` replaced by `the most striking feature of her silhouette, not a 3D character.`. The bust words left as they are: one change at a time. No prompt change until then.
+**LEAD** (owner's renders, 2026-12-09, one CARA prompt in both engines: « pour Cara ça va pas du tout … la bonne avec seedream »). CARA (34, 171 cm, 68 kg, `a dramatic pear shape`, hips `about 1.75 times the waist width`, `Extremely large, heavy glutes` `about a hand's width behind the line of the shoulder blades, a deep shelf`, a B to C bust, obliques, V-line, serratus, `Visible veins`, marked cellulite, hard light). Seedream 5.0 Pro: as asked, per the owner. Nano Banana 3: the hips far from 1.75 times the waist, glutes of average size with no shelf or projection in profile; no obliques, serratus, V-line or veins; the bust larger than a B to C; the cellulite as asked. Second body after SIGRID where Nano Banana 3 keeps the fat and the skin and drops the extremes and the definition, toward an average body; both prompts say `deliberately imperfect, not a fitness model`, ALBA, which passes, does not. **DOES NOT WORK**, two tests in Nano Banana 3 (owner's renders, 2026-12-09: « voilà le résultat de ton prompt », then « marche pas »). Test 1, the owner's prompt with three changes: `deliberately imperfect, not a fitness model` removed; the bust `about a B cup`, without `full for her slim frame`; added `In every view the hips and glutes are by far the widest and fullest part of the body.`: the hips barely wider, still no extreme pear, no shelf, average glutes, the bust still larger than a B. Test 2, the prompt rewritten (measures in cm, the pear shape first, the bust `small B`): the same result. The owner had called test 2 the last. No Nano Banana 3 prompt change for these bodies: they go to Seedream 5.0 Pro (entry above).
 
 ## 2026-12-09 · Nano Banana 3 · Person, body sheet: the skin over the soft parts smooth and even, no cellulite asked
 
@@ -82,11 +86,13 @@ Read it before any change (`AGENTS.md`).
 
 ## 2026-11-24 · Seedream 5.0 · Person, « Retouche ventre » card at « Très léger » on the target-B sheet (v1.14.1)
 
-**LEAD** (owner's renders, 2026-11-24: his B2 body sheet, then the card three times with it as image 1; settings `planches_perso_2026-11-23_B2.json`: belly fat « Légère », the card's pooch « Très léger » `about half a finger's width`, no depth). Measured against the sheet, L = 284 px: below the navel the front line 15 to 19 px forward in the left profile on both renders (about 0.07 L, about 2 cm for about 1 cm asked); the right profile 2 to 5 px (render 1) and 11 to 15 px (render 2). It starts about halfway between the underband and the navel (3 to 11 px there, against `at and above the navel the belly line keeps its place`), is fullest at the waistband, then tapers smoothly into the tanga to 0 about 40 px lower: no step or fold at the waistband. The front and back views keep their width (±2 px). The third render (« elle fait partie du prompt … a tendance à rater d'un coup les choses ou à changer les choses ») kept nothing: wider panels with no gaps, a softer, less muscular body, so it cannot be measured against the sheet; one edit in three thrown away. The same amounts as the curve on his 63 kg sheet (entry below): the card is reproducible on a second body, still about twice the size asked, and the two profiles can disagree.
+**LEAD.** Measured against the sheet, L = 284 px: below the navel the front line 15 to 19 px forward in the left profile on both renders (about 0.07 L, about 2 cm for about 1 cm asked); the right profile 2 to 5 px (render 1) and 11 to 15 px (render 2). [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-24--seedream-50--person--retouche-ventre--card-at--très-léger--on-the-target-b-sheet-v1141)
+
 
 ## 2026-11-23 · Seedream 5.0 · Person, « Retouche ventre » card: a red line when its pooch is « Aucun » with belly fat
 
-**RULE** (owner, 2026-11-23: « du coup on corrige on fait quoi ? », after the review of the target-B settings: belly fat « Légère », the card's pooch on « Aucun », sharp abs, the configuration of the « DOES NOT WORK » entry below). Interface text only, no prompt changes: with « Graisse : ventre » from « Légère » and the card's « Bidon sous le nombril » on « Aucun », the card says in red `Sans bidon dans cette retouche, Seedream n'en dessine presque pas : « Graisse : ventre » seule a donné 0 à 3 px de profil (2 rendus mesurés), comme sans bidon. Pour un petit bidon, mets « Très léger ».` It goes as soon as a pooch is chosen.
+**RULE.** Interface text only, no prompt changes: with « Graisse : ventre » from « Légère » and the card's « Bidon sous le nombril » on « Aucun », the card says in red that without a pooch in this retouch Seedream draws almost none. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-23--seedream-50--person--retouche-ventre--card-a-red-line-when-its-pooch-is--aucun--with-belly-fat)
+
 
 ## 2026-11-23 · Blender agent and Seedream 5.0 · Person, "Agent 3D : fesses": the opening line
 
@@ -94,19 +100,23 @@ Read it before any change (`AGENTS.md`).
 
 ## 2026-11-23 · Seedream 5.0 · Person, body sheet: « Cuisses : Fines » says narrow thighs, only the thighs
 
-**RULE** (owner's two renders, the same settings but « Cuisses » on « Fines » then « Moyennes »: « quand je mets jambe mince ça fait mincir tout le corps »). With « Fines », the shoulders, arms and bust came out smaller as well, while the only clause that changed was `average, proportionate thighs that taper clearly to the knees, not bulky` → `slim thighs, clearly narrower than the hips`. One pair of renders: the cause may also be the draw; the 2026-10-28 entry already saw `slim` said in one place slim the whole body. On Seedream, « Fines » and « Très fines » now say `narrow thighs` and `very narrow thighs`, never `slim` or `lean`, followed by `only the thighs are narrow: the shoulders, arms, bust and waist keep the size set above`. The « Key proportions » line says `narrow thighs` and `very narrow thighs` too. GPT unchanged. **TO TEST**: the same pair again.
+**RULE.** With « Fines », the shoulders, arms and bust came out smaller as well, while the only clause that changed was `average, proportionate thighs that taper clearly to the knees, not bulky` → `slim thighs, clearly narrower than the hips`. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-23--seedream-50--person-body-sheet--cuisses--fines--says-narrow-thighs-only-the-thighs)
+
 
 ## 2026-11-23 · Seedream 5.0 · Person, body sheet: the card's pooch as one curve, at « Très léger » (PR #87 build)
 
-**LEAD** (owner's two renders on his sheet with « Graisse : ventre » on « Légère »: « un tout petit peu pendouillant »). Against that sheet, in profile: the front line 14 to 18 px forward below the navel (left, about 2 cm, for about 1 cm asked), 11 to 15 px and 5 to 8 px (right); it now rises from the navel and its top is spread, and the step back in at the waistband is 5 to 13 px over about 2 cm of height, against 19 to 23 px at once before. The shape is better and the fold over the waistband smaller, still there; the amount is still about twice the one asked. Agreed stop: no further wording; the last of the fold by hand on the better render.
+**LEAD.** Against that sheet, in profile: the front line 14 to 18 px forward below the navel (left, about 2 cm, for about 1 cm asked), 11 to 15 px and 5 to 8 px (right); it now rises from the navel and its top is spread, and the step back in at the waistband is 5 to 13 px over about 2 cm of height, against 19 to 23 px at once before. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-23--seedream-50--person-body-sheet-the-cards-pooch-as-one-curve-at--très-léger--pr-87-build)
+
 
 ## 2026-11-23 · Seedream 5.0 · Person, body sheet: the pooch drawn in the sheet, « Graisse : ventre » on « Légère » (v1.12.0)
 
-**DOES NOT WORK** (owner's two renders, the card's pooch on « Aucun »). The prompt said `and a small, soft pooch of fat just below the navel` in its first sentence and `a small, smooth bulge of soft fat that rounds the lower belly slightly forward in profile`; the rest of the sheet asks for sharp abs (`clear shadow lines`, the outer grooves « Marquées »). Measured in profile, the lower belly past the line of the upper abs: 0 to 3 px (up to 0.01 L), as on his sheet without any pooch (0 to 1 px); the card at « Très léger » had given 14 to 19 px. « Visible » would trade the sharp upper abs for the pooch (`only as soft shapes under the belly fat`). **LEAD**: the card with the curve of the entry below, at « Très léger », on this sheet.
+**DOES NOT WORK.** The prompt said `and a small, soft pooch of fat just below the navel` in its first sentence and `a small, smooth bulge of soft fat that rounds the lower belly slightly forward in profile`; the rest of the sheet asks for sharp abs (`clear shadow lines`, the outer grooves « Marquées »). [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-23--seedream-50--person-body-sheet-the-pooch-drawn-in-the-sheet--graisse--ventre--on--légère--v1120)
+
 
 ## 2026-11-23 · Seedream 5.0 · Person, body sheet: the pooch as one curve into the waistband, no sag
 
-**RULE** (the owner's renders below). The card's pooch is now `one smooth, shallow curve of soft fat that starts at the navel and runs down into the bottom's waistband, its fullest point about a third of the way from the navel to the waistband`, and `the waistband sits on the curve without cutting into it: no fold, no crease, no overhang, nothing hanging over the waistband`. With a pooch, `natural flesh that settles with gravity like the rest of the body` becomes `the rounder lower belly is natural, firm flesh that holds its shape, no sag, and every other part keeps its own shape and drop from image 1`; depth alone keeps it. The depth's `, apart from the pooch` becomes `, apart from the rounder lower belly`. **TO TEST**. The owner is first trying the pooch in the body sheet itself (« Graisse : ventre » on « Légère », the card's pooch on « Aucun »).
+**RULE.** The card's pooch is now `one smooth, shallow curve of soft fat that starts at the navel and runs down into the bottom's waistband, its fullest point about a third of the way from the navel to the waistband`, and `the waistband sits on the curve without cutting into it: no fold, no crease, no overhang, nothing hanging over the waistband`. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-23--seedream-50--person-body-sheet-the-pooch-as-one-curve-into-the-waistband-no-sag)
+
 
 ## 2026-11-23 · Seedream 5.0 · Person, body sheet: the card at « Très léger » without depth (v1.12.0)
 
@@ -312,11 +322,11 @@ Read it before any change (`AGENTS.md`).
 
 ## 2026-10-12 · GPT Image 2.5 and Seedream 5.0 · Person · the owner's second v95 line in the app (v1.2.0)
 
-**RULE** (v1.2.0). The owner's second v95 line merged into the app: this repository's recalibrated faces, the v1.1.2 Seedream body light, its "Retouche libre" (empty copies nothing), the four-close-up GPT head sheet, an engine nobody picked follows the subject. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-12--gpt-image-25-and-seedream-50--person--the-owners-second-v95-line-in-the-app-v120)
+**RULE.** (v1.2.0). The owner's second v95 line merged into the app: this repository's recalibrated faces, the v1.1.2 Seedream body light, its "Retouche libre" (empty copies nothing), the four-close-up GPT head sheet, an engine nobody picked follows the subject. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-12--gpt-image-25-and-seedream-50--person--the-owners-second-v95-line-in-the-app-v120)
 
 ## 2026-10-11 · Seedream 5.0 · Person, headless body sheet · the test's three changes in the app (v1.1.2)
 
-**WORKS** (v1.1.2, the user's test). On a lean Seedream body, zones at "Discrets" share one phrase (`barely visible muscles, no muscle bulk`), the pear bust loses `as often on lean athletic women`, marked veins get a light that brings them out with the muscles smooth; other settings **TO TEST**. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-11--seedream-50--person-headless-body-sheet--the-tests-three-changes-in-the-app-v112)
+**WORKS.** (v1.1.2, the user's test). On a lean Seedream body, zones at "Discrets" share one phrase (`barely visible muscles, no muscle bulk`), the pear bust loses `as often on lean athletic women`, marked veins get a light that brings them out with the muscles smooth; other settings **TO TEST**. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-11--seedream-50--person-headless-body-sheet--the-tests-three-changes-in-the-app-v112)
 
 ## 2026-10-11 · Seedream 5.0 · Person, headless body sheet · too muscular, not slim
 
@@ -324,11 +334,11 @@ Read it before any change (`AGENTS.md`).
 
 ## 2026-10-10 · Seedream 5.0 · Person, retouch card · help of "Autres retouches" (v1.1.1)
 
-**WORKS** (v1.1.1). Interface text only: the help above "Autres retouches" says what its text is for. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-10--seedream-50--person-retouch-card--help-of-autres-retouches-v111)
+**WORKS.** (v1.1.1). Interface text only: the help above "Autres retouches" says what its text is for. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-10--seedream-50--person-retouch-card--help-of-autres-retouches-v111)
 
 ## 2026-10-10 · GPT Image 2.5 and Seedream 5.0 · Object, clothing kept as in the photo · "On an invisible mannequin" (v1.1.0)
 
-**WORKS** (v1.1.0). Optional "On an invisible mannequin" for clothing kept as in the photo: views 1 and 2 on a ghost mannequin, view 3 laid flat. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-10--gpt-image-25-and-seedream-50--object-clothing-kept-as-in-the-photo--on-an-invisible-mannequin-v110)
+**WORKS.** (v1.1.0). Optional "On an invisible mannequin" for clothing kept as in the photo: views 1 and 2 on a ghost mannequin, view 3 laid flat. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-10--gpt-image-25-and-seedream-50--object-clothing-kept-as-in-the-photo--on-an-invisible-mannequin-v110)
 
 ## Owner's second line · lessons from tool versions v76 to v95
 
