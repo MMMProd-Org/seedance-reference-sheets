@@ -270,6 +270,24 @@ with sync_playwright() as p:
         body = sk.locator('pre[data-out="body"]')
         expect(body).to_contain_text("The hips and thighs stay soft, shaped by gravity" + (", the skin over them smooth and even." if smooth else "."))
         sk.close()
+    # Card 3 written for Seedream (« Assembler », the default destination) names Seedream even with Nano Banana 3 picked at the top.
+    sk = browser.new_page(viewport={"width": 1440, "height": 1000})
+    sk.route(re.compile(r"^https://fonts\.(googleapis|gstatic)\.com/"), lambda route: route.fulfill(body=""))
+    sk.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
+    sk.add_init_script("localStorage.setItem('fiche-perso-seedance-v1', JSON.stringify({model: 'seedream', modelPick: 1, sdNano: 1, mode: 'person', headless: true}))")
+    sk.goto(page_path.resolve().as_uri())
+    expect(sk.get_by_role("button", name="Copy for Seedream 5.0 Pro")).to_have_count(1)
+    expect(sk.get_by_role("button", name="Copy for Nano Banana 3").first).to_be_visible()
+    sk.close()
+    # A body-reference sheet with cellulite set keeps no smooth-skin clause on Nano Banana 3 (review of PR #101).
+    sk = browser.new_page(viewport={"width": 1440, "height": 1000})
+    sk.route(re.compile(r"^https://fonts\.(googleapis|gstatic)\.com/"), lambda route: route.fulfill(body=""))
+    sk.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
+    sk.add_init_script("localStorage.setItem('fiche-perso-seedance-v1', JSON.stringify({model: 'seedream', modelPick: 1, sdNano: 1, mode: 'person', fatLower: 1, cellulite: 'light', bodyRef: true}))")
+    sk.goto(page_path.resolve().as_uri())
+    outs_text = " ".join(sk.locator("pre[data-out]").all_text_contents())
+    assert "shaped by gravity, the skin over" not in outs_text, outs_text[:400]
+    sk.close()
     assert not errors, errors
 
     # Under 21, the retouch prompt calls a neutral subject an adult, as it does a woman or a man.

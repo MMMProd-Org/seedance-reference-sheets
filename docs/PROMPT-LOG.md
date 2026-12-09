@@ -22,7 +22,7 @@ Read it before any change (`AGENTS.md`).
 
 ## 2026-12-09 · Nano Banana 3 · Person, body sheet: the skin over the soft parts smooth and even, no cellulite asked
 
-**WORKS**, one render (owner, 2026-12-09, the ALEXIS prompt of the entry below with only `The hips and thighs stay soft, shaped by gravity, the skin over them smooth and even.`: « c mieux la cellulite a disparu »). **RULE**: on Nano Banana 3 only, while the sheet asks no cellulite, the gravity sentence ends `, the skin over them smooth and even` (`it` for one part) whenever it names the hips, thighs or glutes. Seedream 5.0 Pro, and any sheet that asks cellulite, keep it as before; golden prompts unchanged.
+**WORKS**, one render (owner, 2026-12-09, the ALEXIS prompt of the entry below with only `The hips and thighs stay soft, shaped by gravity, the skin over them smooth and even.`: « c mieux la cellulite a disparu »). **RULE**: on Nano Banana 3 only, while the sheet asks no cellulite, the gravity sentence ends `, the skin over them smooth and even` (`it` for one part) whenever it names the hips, thighs or glutes. Seedream 5.0 Pro, and any sheet that asks cellulite, keep it as before; golden prompts unchanged. Gate, from the review of PR #101: cellulite set to none (or a man), so a body-reference sheet with cellulite set does not get it either.
 
 ## 2026-12-09 · Nano Banana 3 · Person, headless body sheet: cellulite drawn though none is asked
 

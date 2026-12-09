@@ -15,9 +15,10 @@ function sdT(fr, en) {
    the model switch that keeps t.model "seedream" (same prompts, same rules) with t.sdNano set: only its name and its notice differ. */
 /* owner's render, 2026-12-09 (Nano Banana 3, a slim body with no cellulite asked: « il a tendance à faire de la cellulite alors qu'il y a
    nulle part de la cellulite de marqué »; then, with the gravity sentence ending ", the skin over them smooth and even": « c mieux la
-   cellulite a disparu »): on Nano Banana 3 only, while the sheet asks no cellulite (the same test as the skin line's), said positively */
+   cellulite a disparu »): on Nano Banana 3 only, while cellulite is set to none (or for a man), said positively; a body-reference sheet with
+   cellulite set keeps it (review of PR #101) */
 function sdNanoSmooth() {
-  return !!e.sdNano && "seedream" === e.model && !("none" !== e.cellulite && "m" !== e.pres && (nw() || !nv()));
+  return !!e.sdNano && "seedream" === e.model && ("none" === e.cellulite || "m" === e.pres);
 }
 var SD_ENG = { gpt: "GPT Image 2.6", seedream: "Seedream 5.0 Pro", nano: "Nano Banana 3" };
 /* the copy messages name "Seedream" as the place to attach the images: with Nano Banana 3 selected, they name it instead */
@@ -2513,6 +2514,9 @@ function sdNanoJoin() {
    "GPT dans le choix"): a third model for "Assembler", GPT Image 2.5, with the Nano Banana text (image 1 as it is, the figure scaled
    down evenly, every flaw kept) plus what a GPT conversation needs: only the two attached images, the format, a measured check and a
    limit on retries, as in the GPT head and body prompts. Not yet checked on renders. */
+function sdStateNow() {
+  return e;
+}
 function sdGptJoin() {
   return "join" === sdOp(e) && "gpt" === e.sdJoinFor;
 }
@@ -9117,6 +9121,8 @@ function sdCard({ k: e, n: t, title: n, rows: r, text: a, disabled: o, disabledH
   var nb = "iter" === e && sdNanoJoin();
   nb && (D = "Nano Banana");
   "iter" === e && sdGptJoin() && (D = "GPT Image 2.5");
+  /* review of PR #101: with Nano Banana 3 picked at the top, card 3 written for Seedream still names Seedream */
+  "iter" === e && "join" === sdOp(sdStateNow()) && "seedream" === sdStateNow().sdJoinFor && (D = SD_ENG.seedream);
   var f = (0, s.useRef)(null),
     join = r && r[0] ? r[0][1] : null,
     rest = (r || []).slice(1);
