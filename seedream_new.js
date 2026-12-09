@@ -13,6 +13,12 @@ function sdT(fr, en) {
    fur et à mesure des découvertes de soucis », « pour le moment nano banana réagit de la même façon que seedream »): the engines' names,
    in one place (patch_new.py reads them here and renames every displayed name at the end of the build). Nano Banana is a third choice of
    the model switch that keeps t.model "seedream" (same prompts, same rules) with t.sdNano set: only its name and its notice differ. */
+/* owner's render, 2026-12-09 (Nano Banana 3, a slim body with no cellulite asked: « il a tendance à faire de la cellulite alors qu'il y a
+   nulle part de la cellulite de marqué »; then, with the gravity sentence ending ", the skin over them smooth and even": « c mieux la
+   cellulite a disparu »): on Nano Banana 3 only, while the sheet asks no cellulite (the same test as the skin line's), said positively */
+function sdNanoSmooth() {
+  return !!e.sdNano && "seedream" === e.model && !("none" !== e.cellulite && "m" !== e.pres && (nw() || !nv()));
+}
 var SD_ENG = { gpt: "GPT Image 2.6", seedream: "Seedream 5.0 Pro", nano: "Nano Banana 3" };
 function sdEngName(t) {
   return "seedream" === t.model ? (t.sdNano ? SD_ENG.nano : SD_ENG.seedream) : SD_ENG.gpt;
@@ -6397,7 +6403,14 @@ function sdMus() {
     (d || rw().length) &&
     "low" !== e.bustShape &&
     "low" !== e.glutesShape &&
-    x.push("The " + sdList(so) + (so.length > 1 || /s$/.test(so[0]) ? " stay" : " stays") + " soft, shaped by gravity.");
+    x.push(
+      "The " +
+        sdList(so) +
+        (so.length > 1 || /s$/.test(so[0]) ? " stay" : " stays") +
+        " soft, shaped by gravity" +
+        (sdNanoSmooth() && so.some(function (z) { return "thighs" === z || "glutes" === z || "hips" === z; }) ? ", the skin over " + (so.length > 1 || /s$/.test(so[0]) ? "them" : "it") + " smooth and even" : "") +
+        ".",
+    );
   /* v157 (his render): never "not from muscle size" next to muscular legs or glutes set by their sliders */
   d && e.muscle <= 2 && "low" !== e.glutesShape && "low" !== e.bustShape && !sdFatList().length && !sdMusBig() && !sdForeBig() && !sdLegLead() && x.push("Definition from leanness, not from muscle size.");
   var sk = [];

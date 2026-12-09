@@ -259,6 +259,17 @@ with sync_playwright() as p:
     expect(eng.locator("#sd-nano-note")).to_have_count(0)
     assert eng.evaluate(SAVED)["sdNano"] == 0
     eng.close()
+    # Nano Banana 3 drew cellulite on a slim body that asks none (owner, 2026-12-09): there, and only there, the gravity sentence says
+    # the skin over the soft parts is smooth and even; Seedream 5.0 Pro, or a sheet that asks cellulite, keeps it as it was.
+    for nano, cell, smooth in ((1, "none", True), (0, "none", False), (1, "light", False)):
+        sk = browser.new_page(viewport={"width": 1440, "height": 1000})
+        sk.route(re.compile(r"^https://fonts\.(googleapis|gstatic)\.com/"), lambda route: route.fulfill(body=""))
+        sk.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
+        sk.add_init_script(f"localStorage.setItem('fiche-perso-seedance-v1', JSON.stringify({{model: 'seedream', modelPick: 1, sdNano: {nano}, mode: 'person', fatLower: 1, cellulite: '{cell}'}}))")
+        sk.goto(page_path.resolve().as_uri())
+        body = sk.locator('pre[data-out="body"]')
+        expect(body).to_contain_text("The hips and thighs stay soft, shaped by gravity" + (", the skin over them smooth and even." if smooth else "."))
+        sk.close()
     assert not errors, errors
 
     # Under 21, the retouch prompt calls a neutral subject an adult, as it does a woman or a man.

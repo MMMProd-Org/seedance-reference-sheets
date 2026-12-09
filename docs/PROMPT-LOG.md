@@ -12,6 +12,10 @@ Read it before any change (`AGENTS.md`).
 - Do not try again what is marked **DOES NOT WORK** or **REJECTED** without a new reason, written in a new entry.
 - Keep this file under 50,000 bytes and 2,000 lines, each line under 2,000 characters, so that one Read returns it whole (`tests/test_prompt_log_gate.py` checks it). Past that, move the oldest entries, whole, to `docs/PROMPT-LOG-ARCHIVE.md`, and leave one line for each here: its title, its status and its lesson.
 
+## 2026-12-09 · Nano Banana 3 · Person, body sheet: the skin over the soft parts smooth and even, no cellulite asked
+
+**WORKS**, one render (owner, 2026-12-09, the ALEXIS prompt of the entry below with only `The hips and thighs stay soft, shaped by gravity, the skin over them smooth and even.`: « c mieux la cellulite a disparu »). **RULE**: on Nano Banana 3 only, while the sheet asks no cellulite, the gravity sentence ends `, the skin over them smooth and even` (`it` for one part) whenever it names the hips, thighs or glutes. Seedream 5.0 Pro, and any sheet that asks cellulite, keep it as before; golden prompts unchanged.
+
 ## 2026-12-09 · Nano Banana 3 · Person, headless body sheet: cellulite drawn though none is asked
 
 **LEAD** (owner's render, 2026-12-09, the Seedream body prompt of a slim 24-year-old, 51 kg, used in Nano Banana 3: « ça marche mais il a tendance à faire de la cellulite alors qu'il y a nulle part de la cellulite de marqué »). The body as asked otherwise (slim, very small bust, no muscle definition, the knees drawn, the arms held out). Light dimpling on the backs of the thighs and just under the glutes in the back and side views. The prompt names no cellulite; the words near it are `a little softness on the hips and thighs`, `Soft body fat, real and uneven`, `The hips and thighs stay soft, shaped by gravity`, `deliberately imperfect`, `Unretouched`. One render: not known whether Seedream 5.0 Pro draws the same from this prompt. The 2026-10-11 lesson stands (a negated word is still a word), so no `no cellulite`. **TO TEST** in Nano Banana 3, by hand: `The hips and thighs stay soft, shaped by gravity.` replaced by `The hips and thighs stay soft, shaped by gravity, the skin over them smooth and even.`; then the original prompt in Seedream 5.0 Pro.
@@ -102,11 +106,11 @@ Read it before any change (`AGENTS.md`).
 
 ## 2026-11-23 · Seedream 5.0 · Person, body sheet: the card at « Très léger » without depth (v1.12.0)
 
-**DOES NOT WORK** (owner's two renders on his 63 kg sheet: « l'histoire du ventre c'est vraiment bizarre », « on dirait une langue qui pendouille »). Asked `about half a finger's width` (about 1 cm). Measured in L (281 px): render 1, the left profile's front line 0.09 to 0.11 L forward from the navel down (25 to 30 px, about 3.5 cm), the right 0.04 to 0.06 L; render 2, 0.05 to 0.09 L (left), up to 0.07 L (right). In all four profiles the fullest point sits just above the waistband, then the line steps 0.07 to 0.08 L back in at the waistband: a fold hanging over it. The amount is two to three times the one asked, so a smaller word does not give a smaller pooch.
+**DOES NOT WORK.** « Très léger » came out two to three times the size asked, its fullest point just above the waistband and a fold hanging over it: a smaller word does not give a smaller pooch. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-23--seedream-50--person-body-sheet-the-card-at--très-léger--without-depth-v1120)
 
 ## 2026-11-23 · Seedream 5.0 · Person, body sheet: the card at « Léger » and +33 % on the 63 kg sheet (test build)
 
-**DOES NOT WORK** (owner's render: « le ventre plus gros ça fait ridicule pourtant j'ai mis léger »). On his 63 kg sheet (« Moyenne », biceps « Développés »), the card with `about a finger's width` and `about a third deeper`, measured in L (285 px): the front line 0.06 to 0.09 L forward around the navel in the left profile, up to 0.06 L in the right; the back 0.03 to 0.05 L out (left), 0.01 to 0.03 L (right). Fifth render where the depth goes mostly to the belly. **RULE** (owner: « mettre en rouge … au lieu de régler les problèmes par le delete »): the card's added depths are drawn in red with a warning (PR #86).
+**DOES NOT WORK / RULE.** On the 63 kg sheet the depth went mostly to the belly again (fifth render); the card's added depths are drawn in red with a warning (PR #86). [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-23--seedream-50--person-body-sheet-the-card-at--léger--and-33--on-the-63-kg-sheet-test-build)
 
 ## 2026-11-23 · Seedream 5.0 · Person, body sheet: « Pleins et lisses » without « lean frame », at 52 kg (test build)
 

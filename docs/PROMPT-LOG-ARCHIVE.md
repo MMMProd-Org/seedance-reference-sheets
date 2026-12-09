@@ -1,5 +1,13 @@
 # Prompt log archive
 
+## 2026-11-23 · Seedream 5.0 · Person, body sheet: the card at « Très léger » without depth (v1.12.0)
+
+**DOES NOT WORK** (owner's two renders on his 63 kg sheet: « l'histoire du ventre c'est vraiment bizarre », « on dirait une langue qui pendouille »). Asked `about half a finger's width` (about 1 cm). Measured in L (281 px): render 1, the left profile's front line 0.09 to 0.11 L forward from the navel down (25 to 30 px, about 3.5 cm), the right 0.04 to 0.06 L; render 2, 0.05 to 0.09 L (left), up to 0.07 L (right). In all four profiles the fullest point sits just above the waistband, then the line steps 0.07 to 0.08 L back in at the waistband: a fold hanging over it. The amount is two to three times the one asked, so a smaller word does not give a smaller pooch.
+
+## 2026-11-23 · Seedream 5.0 · Person, body sheet: the card at « Léger » and +33 % on the 63 kg sheet (test build)
+
+**DOES NOT WORK** (owner's render: « le ventre plus gros ça fait ridicule pourtant j'ai mis léger »). On his 63 kg sheet (« Moyenne », biceps « Développés »), the card with `about a finger's width` and `about a third deeper`, measured in L (285 px): the front line 0.06 to 0.09 L forward around the navel in the left profile, up to 0.06 L in the right; the back 0.03 to 0.05 L out (left), 0.01 to 0.03 L (right). Fifth render where the depth goes mostly to the belly. **RULE** (owner: « mettre en rouge … au lieu de régler les problèmes par le delete »): the card's added depths are drawn in red with a warning (PR #86).
+
 ## 2026-11-23 · Seedream 5.0 · Person, body sheet: « Pleins et lisses » without « lean frame », at 52 kg (test build)
 
 **DOES NOT WORK** at 52 kg (owner's two renders with the change: `Apart from the bust, a slim frame: slender legs, visible collarbones.`). The body came out drier still: eight abs where four are asked, striated deltoids, veins on the forearms and hands (no vein line). The rest of the sheet still asks for definition (`Slim and toned`, `clear shadow lines`, `thick, very muscular obliques`, `a clear V-line`). **TO TEST**: « Moyenne » at 64 kg, « Veines : Aucune », obliques and V on Auto.
