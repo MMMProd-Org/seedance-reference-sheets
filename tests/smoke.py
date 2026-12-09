@@ -278,6 +278,12 @@ with sync_playwright() as p:
     sk.goto(page_path.resolve().as_uri())
     expect(sk.get_by_role("button", name="Copy for Seedream 5.0 Pro")).to_have_count(1)
     expect(sk.get_by_role("button", name="Copy for Nano Banana 3").first).to_be_visible()
+    sk.evaluate(HOLD_CLIPBOARD)
+    sk.get_by_role("button", name="Copy for Seedream 5.0 Pro").click()
+    sk.wait_for_function("window.writes.length === 1")
+    sk.evaluate("() => window.writes[0]()")
+    expect(sk.get_by_text(re.compile(r"^Copied\. In Seedream"))).to_be_visible()
+    expect(sk.get_by_text(re.compile(r"^Copied\. In Nano Banana 3"))).to_have_count(0)
     sk.close()
     # A body-reference sheet with cellulite set keeps no smooth-skin clause on Nano Banana 3 (review of PR #101).
     sk = browser.new_page(viewport={"width": 1440, "height": 1000})

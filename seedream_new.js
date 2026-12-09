@@ -22,8 +22,9 @@ function sdNanoSmooth() {
 }
 var SD_ENG = { gpt: "GPT Image 2.6", seedream: "Seedream 5.0 Pro", nano: "Nano Banana 3" };
 /* the copy messages name "Seedream" as the place to attach the images: with Nano Banana 3 selected, they name it instead */
-function sdEngMsg(t, m) {
-  return m && t.sdNano && "seedream" === t.model ? m.replace(/\bSeedream\b(?! \d)/g, SD_ENG.nano) : m;
+function sdEngMsg(t, m, k) {
+  /* card 3's join names its own destination (sdJoinFor), whatever the top switch: its message is kept (review of PR #101) */
+  return m && t.sdNano && "seedream" === t.model && !("iter" === k && "join" === sdOp(t)) ? m.replace(/\bSeedream\b(?! \d)/g, SD_ENG.nano) : m;
 }
 function sdEngName(t) {
   return "seedream" === t.model ? (t.sdNano ? SD_ENG.nano : SD_ENG.seedream) : SD_ENG.gpt;

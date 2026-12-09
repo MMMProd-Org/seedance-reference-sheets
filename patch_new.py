@@ -4822,7 +4822,7 @@ for _a, _b in [
                       ". Set up your sheet, then copy the prompts.",''', '''                      sdEngName(t) +
                       ". Set up your sheet, then copy the prompts.",'''),
     ('''h(sdMsg || sdT("Copié. Colle-le dans ", "Copied. Paste it into ") + ("seedream" === sdModel ? "Seedream 5.0." : "GPT Image 2.5."))''',
-     '''h(sdEngMsg(e, sdMsg) || sdT("Copié. Colle-le dans ", "Copied. Paste it into ") + sdEngName(e) + ".")'''),
+     '''h(sdEngMsg(e, sdMsg, t) || sdT("Copié. Colle-le dans ", "Copied. Paste it into ") + sdEngName(e) + ".")'''),
     ('''                    value: "seedream" === t.model ? "seedream" : "gpt",
                     onChange: (e) => n((t) => ({ ...t, model: e, modelPick: 1 })),
                     options: [
