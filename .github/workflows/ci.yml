@@ -128,6 +128,9 @@ jobs:
           VERSION: ${{ needs.build-and-test.outputs.version }}
         run: |
           mv merged.html "seedance-reference-sheets-v$VERSION.html"
+          # The same page under a fixed name, so that .../releases/latest/download/seedance-reference-sheets.html
+          # always gives the newest version.
+          cp "seedance-reference-sheets-v$VERSION.html" seedance-reference-sheets.html
           gh release view "v$VERSION" > /dev/null 2>&1 ||
             gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
-          gh release upload "v$VERSION" "seedance-reference-sheets-v$VERSION.html" --clobber
+          gh release upload "v$VERSION" "seedance-reference-sheets-v$VERSION.html" seedance-reference-sheets.html --clobber
