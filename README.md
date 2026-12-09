@@ -94,7 +94,7 @@ Each release is the whole app as one HTML file, so any version can be kept and o
 | --- | --- | --- |
 | Reference sheets | GPT Image 2.6 | Adults, children, babies, animals, objects, places |
 | Reference sheets | Seedream 5.0 Pro | Adults, children and babies in photo, 3D and 2D styles; adults from a source photo; animals, objects, places |
-| Reference sheets | Nano Banana 3 | Seedream 5.0 Pro's prompts for now, with one Nano-only clause (smooth skin on the soft hips, thighs and glutes when no cellulite is asked); it may block body sheets more often and pulls extreme bodies toward the average, so those go to Seedream 5.0 Pro |
+| Reference sheets | Nano Banana 3 | Seedream 5.0 Pro's prompts for now, with one Nano-only clause (smooth skin on the soft hips, thighs and glutes when no cellulite is asked); it may block body sheets more often, pulls extreme bodies toward the average and adds cellulite on very large glutes even when none is asked, so those go to Seedream 5.0 Pro |
 | Still image integration | GPT Image 2.6 / Seedream 5.0 Pro | Compositing prompt for a base photo and an asset |
 | Video | Seedance 2.5 | Uses the sheets as image references |
 
