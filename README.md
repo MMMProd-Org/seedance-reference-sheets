@@ -21,7 +21,7 @@ If your AI portraits keep coming back with flawless skin and a model-perfect fac
 
 **Seedance Reference Sheets helps you describe characters who feel real:** visible age, skin texture, facial proportions, natural asymmetry and distinctive marks. The aim is a person you could imagine meeting, with an appearance you choose.
 
-One HTML file turns your settings into ready-to-copy prompts for GPT Image 2.5 or Seedream 5.0. You generate the images in your chosen model, then use the sheets as references in Seedance 2.5.
+One HTML file turns your settings into ready-to-copy prompts for GPT Image 2.6, Seedream 5.0 Pro or Nano Banana 3. You generate the images in your chosen model, then use the sheets as references in Seedance 2.5.
 
 <p align="center">
   <a href="docs/realistic-body-seedream-5.jpg">
@@ -45,7 +45,7 @@ These controls guide the image model. Check each generated sheet for the traits 
 ## Before / after
 
 <p align="center">
-  <img src="docs/hero.svg" width="880" alt="Same face. Every shot. Set a character up with sliders, copy the prompt, get a clean sheet from GPT Image 2.5 or Seedream 5.0. One HTML file, no install, no account, no API key.">
+  <img src="docs/hero.svg" width="880" alt="Same face. Every shot. Set a character up with sliders, copy the prompt, get a clean sheet from GPT Image 2.6 or Seedream 5.0 Pro. One HTML file, no install, no account, no API key.">
 </p>
 
 Once you have designed the character, the next challenge is keeping them recognisable from shot to shot. Matching references give your video model a consistent starting point.
@@ -60,7 +60,7 @@ A head sheet for the face, a body sheet for the body: give each clip the same ch
 
 1. **Set it up.** Pick Person, Child, Baby, Animal, Object or Place. Adjust the available controls or leave them on Auto. *Random character* if you have no idea yet.
 2. **Copy the prompt.** Each card says which image model it is for and which images to attach.
-3. **Generate and reuse.** Make the sheet in GPT Image 2.5 or Seedream 5.0, then add it to Seedance 2.5 as a reference. The suggested file names keep every sheet easy to find.
+3. **Generate and reuse.** Make the sheet in GPT Image 2.6, Seedream 5.0 Pro or Nano Banana 3, then add it to Seedance 2.5 as a reference. The suggested file names keep every sheet easy to find.
 
 <p align="center">
   <img src="docs/app.png" width="880" alt="The app: controls on the left, ready-to-copy prompts on the right">
@@ -80,7 +80,7 @@ A head sheet for the face, a body sheet for the body: give each clip the same ch
 - **Edits that preserve the reference.** Choose an applicable retouch for an approved sheet, dress it in the outfit you choose, or combine head and body. Editing a preset keeps its operation and images. The mobile Retouch button opens help when no change is set. A last step, *Final photo pass*, gives the final sheet the skin, color and light of a real photograph. Prompts ask to preserve proportions; check the generated result.
 - **Image integration.** Prepare a prompt to insert an asset into a still photo, matching its camera, light, shadows and texture. Add the two images in your image generator.
 - **A cast, not just a character.** Name several characters in one GPT Image conversation. Each prompt points to its own character and keeps the others out.
-- **Two image models.** Prompts written for GPT Image 2.5 or Seedream 5.0, with a length counter that warns you when a prompt gets long enough for the model to skip parts of it.
+- **Three image models.** Prompts written for GPT Image 2.6 and Seedream 5.0 Pro, our reference: in our tests its renders were more precise and of higher quality than Seedream 5.5's, which did not apply the changes asked for. Nano Banana 3 uses Seedream 5.0 Pro's prompts for now. A length counter warns you when a prompt gets long enough for the model to skip parts of it.
 - **Export and import.** Save every setting of a character to a file, and load it back later.
 - **English or French interface.**
 - **Private by design.** Everything runs in your browser. There is no backend, and your settings stay in your browser's local storage. The only outside request is for the fonts.
@@ -91,9 +91,10 @@ Each release is the whole app as one HTML file, so any version can be kept and o
 
 | Step | Model | Coverage |
 | --- | --- | --- |
-| Reference sheets | GPT Image 2.5 | Adults, children, babies, animals, objects, places |
-| Reference sheets | Seedream 5.0 | Adults, children and babies in photo, 3D and 2D styles; adults from a source photo; animals, objects, places |
-| Still image integration | GPT Image 2.5 / Seedream 5.0 | Compositing prompt for a base photo and an asset |
+| Reference sheets | GPT Image 2.6 | Adults, children, babies, animals, objects, places |
+| Reference sheets | Seedream 5.0 Pro | Adults, children and babies in photo, 3D and 2D styles; adults from a source photo; animals, objects, places |
+| Reference sheets | Nano Banana 3 | Seedream 5.0 Pro's prompts, word for word, for now; it may block body sheets more often |
+| Still image integration | GPT Image 2.6 / Seedream 5.0 Pro | Compositing prompt for a base photo and an asset |
 | Video | Seedance 2.5 | Uses the sheets as image references |
 
 For a person from a photo or in 3D/2D, select Seedream explicitly: the automatic model choice stays the same.
@@ -107,7 +108,7 @@ Every prompt change and what the real renders showed (works, does not work, stil
 ## FAQ
 
 **Does it generate the images?**
-No. It writes the prompts. You generate the sheets in GPT Image 2.5 or Seedream 5.0 with your own account. One job, done properly.
+No. It writes the prompts. You generate the sheets in GPT Image 2.6, Seedream 5.0 Pro or Nano Banana 3 with your own account. One job, done properly.
 
 **Will Seedance accept my sheets?**
 That depends on where you run Seedance. Some services restrict reference images that show realistic human faces. Check your platform's rules. If a model update breaks your results, open a *Model compatibility* issue.

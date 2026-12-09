@@ -12,7 +12,7 @@ body:
     attributes:
       label: What happened?
       description: What did you do, what did you expect, and what did you get?
-      placeholder: "I picked Animal, clicked Copy for GPT Image 2.5, and the button stayed disabled."
+      placeholder: "I picked Animal, clicked Copy for GPT Image 2.6, and the button stayed disabled."
     validations:
       required: true
 
@@ -21,8 +21,9 @@ body:
     attributes:
       label: Image model selected in the app
       options:
-        - GPT Image 2.5
-        - Seedream 5.0
+        - GPT Image 2.6
+        - Seedream 5.0 Pro
+        - Nano Banana 3
     validations:
       required: true
 

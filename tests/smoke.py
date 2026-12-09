@@ -30,7 +30,7 @@ SAME_IN_BOTH = {
     "Triceps",
 }
 # the header stamp (semver, "-pre" on a local build, and an ISO date) reads the same in both languages
-NEUTRAL = re.compile(r"^(GPT Image 2\.5|Seedream 5\.0|Seedance 2\.5|Auto|Photo|3D|2D|Animal|Français|English|Sources|\?|v\d+\.\d+\.\d+(-pre)? · \d{4}-\d{2}-\d{2}|[\d\s.,:/%×+\-–—()·]+)$")
+NEUTRAL = re.compile(r"^(GPT Image 2\.6|Seedream 5\.0 Pro|Nano Banana 3|Seedance 2\.5|Auto|Photo|3D|2D|Animal|Français|English|Sources|\?|v\d+\.\d+\.\d+(-pre)? · \d{4}-\d{2}-\d{2}|[\d\s.,:/%×+\-–—()·]+)$")
 TEXTS = """() => {
   const out = new Set(), skip = new Set(["PRE", "CODE", "TEXTAREA", "SCRIPT", "STYLE"]);
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -195,7 +195,7 @@ with sync_playwright() as p:
     page.get_by_role("switch", name="Headless body sheet", exact=True).click()
 
     found = {}
-    for model in ["GPT Image 2.5", "Seedream 5.0"]:
+    for model in ["GPT Image 2.6", "Seedream 5.0 Pro"]:
         page.get_by_role("radio", name=model, exact=True).click()
         for subject in ["Person", "Animal", "Object", "Place"]:  # "Place" since v137
             page.get_by_role("radio", name=subject, exact=True).first.click()  # the type row, above the "Object" category chip
@@ -210,7 +210,7 @@ with sync_playwright() as p:
                 page.locator("label").filter(has_text=re.compile(r"^Man$")).click()
                 untranslated(page, f"{model} / Person / Man", found)
                 page.locator("label").filter(has_text=re.compile(r"^Woman$")).click()
-            if model == "GPT Image 2.5" and subject in ("Person", "Animal"):
+            if model == "GPT Image 2.6" and subject in ("Person", "Animal"):
                 tabs.first.click()
                 several = page.get_by_text(re.compile(r"^Several (characters|animals) in the same GPT conversation"))
                 several.click()
@@ -223,6 +223,42 @@ with sync_playwright() as p:
             page.get_by_role("button", name=re.compile(r"^New (character|animal|object|place)$")).click()
             untranslated(page, f"{model} / {subject} / reset confirmation", found)
     assert not found, "untranslated: " + "; ".join(f"{t!r} ({w})" for t, w in sorted(found.items()))
+    assert not errors, errors
+
+    # Engines (owner, 2026-12-09): why Seedream 5.0 Pro stays the reference, under the model switch; Nano Banana 3 is a third choice with
+    # Seedream's prompts word for word, a notice on body blocks, kept across a reload and a new character.
+    eng = browser.new_page(viewport={"width": 1440, "height": 1000})
+    eng.route(re.compile(r"^https://fonts\.(googleapis|gstatic)\.com/"), lambda route: route.fulfill(body=""))
+    eng.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
+    eng.on("console", lambda m: m.type == "error" and errors.append(f"console: {m.text}"))
+    eng.goto(page_path.resolve().as_uri())
+    why = eng.locator("#sd-engine-why")
+    expect(why).to_have_text(re.compile(r"^Why Seedream 5\.0 Pro: .*Seedream 5\.5.*It stays our reference\. Nano Banana 3 comes close, without matching it\.$"))
+    outs = 'pre[data-out]'
+    eng.get_by_role("radio", name="Seedream 5.0 Pro", exact=True).click()
+    expect(eng.locator("#sd-nano-note")).to_have_count(0)
+    sd_prompts = eng.locator(outs).all_text_contents()
+    assert len([x for x in sd_prompts if x]) >= 2, sd_prompts
+    eng.get_by_role("radio", name="Nano Banana 3", exact=True).click()
+    expect(eng.locator("#sd-nano-note")).to_have_text(re.compile(r"^Nano Banana 3 uses Seedream 5\.0 Pro's prompts for now.*It may block body sheets more often"))
+    expect(eng.get_by_text(re.compile(r"to generate in Nano Banana 3\. "))).to_be_visible()
+    assert eng.locator(outs).all_text_contents() == sd_prompts
+    saved = eng.evaluate(SAVED)
+    assert saved["model"] == "seedream" and saved["sdNano"] == 1 and saved["modelPick"] == 1, saved
+    eng.reload()
+    expect(eng.get_by_role("radio", name="Nano Banana 3", exact=True)).to_be_checked()
+    eng.get_by_role("button", name="New character", exact=True).click()
+    eng.get_by_role("button", name="Confirm: delete this character", exact=True).click()
+    expect(eng.get_by_role("status")).to_have_text("New character: settings reset and a new face.")
+    expect(eng.get_by_role("radio", name="Nano Banana 3", exact=True)).to_be_checked()
+    set_lang(eng, "Français", "fr")
+    expect(eng.locator("#sd-engine-why")).to_have_text(re.compile(r"^Pourquoi Seedream 5\.0 Pro : .*Il reste notre référence\."))
+    expect(eng.locator("#sd-nano-note")).to_have_text(re.compile(r"^Nano Banana 3 reprend pour l'instant les prompts de Seedream 5\.0 Pro"))
+    set_lang(eng, "English", "en")
+    eng.get_by_role("radio", name="GPT Image 2.6", exact=True).click()
+    expect(eng.locator("#sd-nano-note")).to_have_count(0)
+    assert eng.evaluate(SAVED)["sdNano"] == 0
+    eng.close()
     assert not errors, errors
 
     # Under 21, the retouch prompt calls a neutral subject an adult, as it does a woman or a man.
@@ -241,7 +277,7 @@ with sync_playwright() as p:
 
     # Two overlapping head copies: the one that finishes last must not store an older head signature.
     race = clipboard_page(browser, errors)
-    copy = race.get_by_role("button", name="Copy for Seedream 5.0")
+    copy = race.get_by_role("button", name="Copy for Seedream 5.0 Pro")
     head, body = copy.nth(0).element_handle(), copy.nth(1).element_handle()  # labels change to "Copied"
     head.click()
     race.locator("label").filter(has_text=re.compile(r"^Man$")).click()
@@ -256,14 +292,14 @@ with sync_playwright() as p:
 
     # A GPT head copy started meanwhile must not cancel a pending Seedream one: each model has its own head sheet.
     cross = clipboard_page(browser, errors)
-    seedream = cross.get_by_role("button", name="Copy for Seedream 5.0")
+    seedream = cross.get_by_role("button", name="Copy for Seedream 5.0 Pro")
     seedream.first.click()
-    cross.get_by_role("radio", name="GPT Image 2.5", exact=True).click()
-    cross.get_by_role("button", name="Copy for GPT Image 2.5").first.click()
+    cross.get_by_role("radio", name="GPT Image 2.6", exact=True).click()
+    cross.get_by_role("button", name="Copy for GPT Image 2.6").first.click()
     cross.wait_for_function("window.writes.length === 2")
     cross.evaluate("() => window.writes[0]()")
     cross.evaluate("() => window.writes[1]()")
-    cross.get_by_role("radio", name="Seedream 5.0", exact=True).click()
+    cross.get_by_role("radio", name="Seedream 5.0 Pro", exact=True).click()
     expect(seedream).to_have_count(4)  # the "Copied" labels are back (head, body, retouch, final photo pass)
     seedream.nth(1).click()
     cross.wait_for_function("window.writes.length === 3")
@@ -279,21 +315,21 @@ with sync_playwright() as p:
         headless.get_by_text("Choose the retouch", exact=True).click()
     expect(join).to_have_attribute("aria-pressed", "true")
     # its prompt is built while the change is empty, and the help says so
-    expect(headless.get_by_text("The body is kept and the head is added. Switching the model (Seedream, Nano Banana or GPT Image) puts that model's text back. The prompt is already complete: the box can stay empty.", exact=True)).to_be_visible()
+    expect(headless.get_by_text("The body is kept and the head is added. Switching the model (Seedream, Nano Banana 3 or GPT Image) puts that model's text back. The prompt is already complete: the box can stay empty.", exact=True)).to_be_visible()
     join.click()
     expect(headless.locator("#sd-iter")).not_to_have_value("")
-    expect(headless.get_by_text(re.compile(r"^The body is kept and the head is added\. Switching the model \(Seedream, Nano Banana or GPT Image\) puts that model's text back\. The text below is ready "))).to_be_visible()
+    expect(headless.get_by_text(re.compile(r"^The body is kept and the head is added\. Switching the model \(Seedream, Nano Banana 3 or GPT Image\) puts that model's text back\. The text below is ready "))).to_be_visible()
     # in French too; "Free retouch" asks for the user's own text, with a French example
     set_lang(headless, "Français", "fr")
-    expect(headless.get_by_text(re.compile(r"^Le corps est gardé, la tête est ajoutée\. Changer de modèle \(Seedream, Nano Banana ou GPT Image\) remet le texte de ce modèle\. Le texte ci-dessous est prêt "))).to_be_visible()
+    expect(headless.get_by_text(re.compile(r"^Le corps est gardé, la tête est ajoutée\. Changer de modèle \(Seedream, Nano Banana 3 ou GPT Image\) remet le texte de ce modèle\. Le texte ci-dessous est prêt "))).to_be_visible()
     headless.get_by_role("button", name="Retouche libre", exact=True).click()
     expect(headless.get_by_text(re.compile(r"^Écris ce qu'il faut changer sur ta planche \(image 1\), en français ou en anglais\. "))).to_be_visible()
     expect(headless.locator("#sd-iter")).to_have_attribute("placeholder", "ex. biceps et triceps plus dessinés")
 
     # A head copy for another subject must not cancel a pending one: each subject keeps its own head sheet.
     subject = clipboard_page(browser, errors)
-    subject.get_by_role("radio", name="GPT Image 2.5", exact=True).click()
-    gpt = subject.get_by_role("button", name="Copy for GPT Image 2.5")
+    subject.get_by_role("radio", name="GPT Image 2.6", exact=True).click()
+    gpt = subject.get_by_role("button", name="Copy for GPT Image 2.6")
     gpt.first.click()
     subject.get_by_role("radio", name="Animal", exact=True).click()
     gpt.first.click()  # the animal sheet: the copy an animal's prompts build on
@@ -307,13 +343,13 @@ with sync_playwright() as p:
 
     # The beauty level of the last copied GPT head survives a reload: changing it afterwards makes a new face.
     looks = clipboard_page(browser, errors)
-    looks.get_by_role("radio", name="GPT Image 2.5", exact=True).click()
-    looks.get_by_role("button", name="Copy for GPT Image 2.5").first.click()
+    looks.get_by_role("radio", name="GPT Image 2.6", exact=True).click()
+    looks.get_by_role("button", name="Copy for GPT Image 2.6").first.click()
     looks.wait_for_function("window.writes.length === 1")
     looks.evaluate("() => window.writes[0]()")
     looks.wait_for_function("JSON.parse(localStorage.getItem('fiche-perso-seedance-v1') || '{}').headSig")
     looks.reload()
-    expect(looks.get_by_role("radio", name="GPT Image 2.5", exact=True)).to_be_checked()
+    expect(looks.get_by_role("radio", name="GPT Image 2.6", exact=True)).to_be_checked()
     variant = looks.get_by_text(re.compile(r"^Variant: the prompts reuse"))
     looks.locator("label").filter(has_text=re.compile(r"^Man$")).click()
     expect(variant).to_be_visible()  # a head change alone still builds on the copied head sheet
@@ -324,8 +360,8 @@ with sync_playwright() as p:
 
     # Its corpulence survives a switch to another subject and back: changing it afterwards makes a new face.
     fat = clipboard_page(browser, errors)
-    fat.get_by_role("radio", name="GPT Image 2.5", exact=True).click()
-    fat.get_by_role("button", name="Copy for GPT Image 2.5").first.click()
+    fat.get_by_role("radio", name="GPT Image 2.6", exact=True).click()
+    fat.get_by_role("button", name="Copy for GPT Image 2.6").first.click()
     fat.wait_for_function("window.writes.length === 1")
     fat.evaluate("() => window.writes[0]()")
     fat.wait_for_function("JSON.parse(localStorage.getItem('fiche-perso-seedance-v1') || '{}').headSig")
@@ -343,8 +379,8 @@ with sync_playwright() as p:
     # whether it belongs to the current subject or is kept for another one.
     for away in (False, True):
         old = clipboard_page(browser, errors)
-        old.get_by_role("radio", name="GPT Image 2.5", exact=True).click()
-        old.get_by_role("button", name="Copy for GPT Image 2.5").first.click()
+        old.get_by_role("radio", name="GPT Image 2.6", exact=True).click()
+        old.get_by_role("button", name="Copy for GPT Image 2.6").first.click()
         old.wait_for_function("window.writes.length === 1")
         old.evaluate("() => window.writes[0]()")
         old.wait_for_function("JSON.parse(localStorage.getItem('fiche-perso-seedance-v1') || '{}').headSig")
@@ -374,7 +410,7 @@ with sync_playwright() as p:
                  " pres: 'f', age: 30, faceSeed: 7, hairLen: 'long'}))")
     old.reload()
     old.evaluate(HOLD_CLIPBOARD)
-    old.get_by_role("button", name="Copy for GPT Image 2.5").first.click()
+    old.get_by_role("button", name="Copy for GPT Image 2.6").first.click()
     old.wait_for_function("window.writes.length === 1")
     old.evaluate("() => window.writes[0]()")
     old.wait_for_function(f"{SAVED}.headSig")
@@ -397,9 +433,9 @@ with sync_playwright() as p:
 
     # A person's beauty level does not make a new animal of an animal's copied GPT sheet.
     pet = clipboard_page(browser, errors)
-    pet.get_by_role("radio", name="GPT Image 2.5", exact=True).click()
+    pet.get_by_role("radio", name="GPT Image 2.6", exact=True).click()
     pet.get_by_role("radio", name="Animal", exact=True).click()
-    pet.get_by_role("button", name="Copy for GPT Image 2.5").first.click()  # the animal sheet
+    pet.get_by_role("button", name="Copy for GPT Image 2.6").first.click()  # the animal sheet
     pet.wait_for_function("window.writes.length === 1")
     pet.evaluate("() => window.writes[0]()")
     pet.wait_for_function(f"{SAVED}.headSig")
@@ -415,12 +451,12 @@ with sync_playwright() as p:
 
     # Copying only the head close-ups tracks nothing: the animal sheet never builds on them.
     close = clipboard_page(browser, errors)
-    close.get_by_role("radio", name="GPT Image 2.5", exact=True).click()
+    close.get_by_role("radio", name="GPT Image 2.6", exact=True).click()
     close.get_by_role("radio", name="Animal", exact=True).click()
-    close.get_by_role("button", name="Copy for GPT Image 2.5").nth(1).click()  # the head close-ups
+    close.get_by_role("button", name="Copy for GPT Image 2.6").nth(1).click()  # the head close-ups
     close.wait_for_function("window.writes.length === 1")
     close.evaluate("() => window.writes[0]()")
-    expect(close.get_by_role("button", name="Copy for GPT Image 2.5")).to_have_count(1)  # "Copied": the copy is done
+    expect(close.get_by_role("button", name="Copy for GPT Image 2.6")).to_have_count(1)  # "Copied": the copy is done
     close.get_by_role("tab", name="Coat").click()
     close.get_by_text("Long coat", exact=True).click()
     assert "most recent" not in prompts(close)[0]
@@ -432,7 +468,7 @@ with sync_playwright() as p:
     # photo it says it is the triptych or the views, since each makes up its own object.
     leftover = re.compile(r"\bsix\b|six-view|panels?\b|3 by 2|top row|bottom row|aerial view|high-angle view from a top corner")
     obj = clipboard_page(browser, errors)
-    obj.get_by_role("radio", name="GPT Image 2.5", exact=True).click()
+    obj.get_by_role("radio", name="GPT Image 2.6", exact=True).click()
     # places are their own type since v137 ("Place": a house, an interior or an outdoor location), with their own tab
     for cat in ("Vehicle", "Weapon (film prop)", "Clothing", "Accessory", "Object", "House", "Interior", "Outdoor"):
         kind = "Place" if cat in ("House", "Interior", "Outdoor") else "Object"
@@ -597,7 +633,7 @@ with sync_playwright() as p:
         ani.reload()
         body = ani.locator("body").inner_text()
         card = body[body.index("Head close-ups (optional)"):]
-        card = card[: card.index("Copy for GPT Image 2.5")]
+        card = card[: card.index("Copy for GPT Image 2.6")]
         assert re.search(r"\nAttach\nYour photo\n", card) and "animal sheet" not in card, (only, card)
         ani.close()
     assert not errors, errors
@@ -605,11 +641,11 @@ with sync_playwright() as p:
     # Animals: the whole-animal sheet comes first and carries the identity; head close-ups are optional and made
     # from it; no head-tracking notice; each subject's mobile bar copies its own cards.
     ani = clipboard_page(browser, errors)
-    ani.get_by_role("radio", name="GPT Image 2.5", exact=True).click()
+    ani.get_by_role("radio", name="GPT Image 2.6", exact=True).click()
     ani.get_by_role("radio", name="Animal", exact=True).click()
     for step in ("default", "after a head copy and another animal"):
         if step != "default":
-            ani.get_by_role("button", name="Copy for GPT Image 2.5").first.click()  # the animal sheet
+            ani.get_by_role("button", name="Copy for GPT Image 2.6").first.click()  # the animal sheet
             ani.wait_for_function("window.writes.length === 1")
             ani.evaluate("() => window.writes[0]()")
             ani.wait_for_function(f"{SAVED}.headSig")
@@ -631,7 +667,7 @@ with sync_playwright() as p:
     bar.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
     bar.on("console", lambda m: m.type == "error" and errors.append(f"console: {m.text}"))
     bar.goto(page_path.resolve().as_uri())
-    bar.get_by_role("radio", name="GPT Image 2.5", exact=True).click()
+    bar.get_by_role("radio", name="GPT Image 2.6", exact=True).click()
     for mode, want in (("Person", ["Copy head", "Copy body"]), ("Animal", ["Copy the animal"]), ("Object", ["Copy view 1", "Copy view 2"])):
         bar.get_by_role("radio", name=mode, exact=True).click()
         expect(bar.locator("div.fixed button")).to_have_text(want)
@@ -639,7 +675,7 @@ with sync_playwright() as p:
 
     # Seedream: the head signature covers the build, so a build change after the head copy is reported.
     sig = clipboard_page(browser, errors)
-    copy = sig.get_by_role("button", name="Copy for Seedream 5.0")
+    copy = sig.get_by_role("button", name="Copy for Seedream 5.0 Pro")
     head, body = copy.nth(0).element_handle(), copy.nth(1).element_handle()  # labels change to "Copied"
     sig.get_by_role("tab", name="Face").click()
     set_slider(sig, "Beauty", 2)
@@ -658,7 +694,7 @@ with sync_playwright() as p:
 
     # A head copy saved before the signature covered the build is not reported as changed, only as older; a real
     # change after loading still is.
-    for model in ("GPT Image 2.5", "Seedream 5.0"):
+    for model in ("GPT Image 2.6", "Seedream 5.0 Pro"):
         old = clipboard_page(browser, errors)
         old.get_by_role("radio", name=model, exact=True).click()
         copy = old.get_by_role("button", name=f"Copy for {model}")
@@ -692,7 +728,7 @@ with sync_playwright() as p:
     heads = []
     for level in (0, 4):
         photo = clipboard_page(browser, errors)
-        photo.get_by_role("radio", name="GPT Image 2.5", exact=True).click()
+        photo.get_by_role("radio", name="GPT Image 2.6", exact=True).click()
         photo.get_by_role("tab", name="Face").click()
         set_slider(photo, "Beauty", level)
         photo.get_by_text("Start from a photo", exact=True).click()
@@ -706,11 +742,11 @@ with sync_playwright() as p:
 
     # Seedream can start from a photo; returning to the dedicated builder restores its retouch card.
     msg = clipboard_page(browser, errors)
-    msg.get_by_role("radio", name="Seedream 5.0", exact=True).click()
+    msg.get_by_role("radio", name="Seedream 5.0 Pro", exact=True).click()
     msg.get_by_text("Start from a photo", exact=True).click()
     assert msg.locator(CARD_H3).all_inner_texts() == ["Head sheet", "Body sheet"]
     assert len(prompts(msg)) == 2
-    for button in msg.get_by_role("button", name="Copy for Seedream 5.0", exact=True).all():
+    for button in msg.get_by_role("button", name="Copy for Seedream 5.0 Pro", exact=True).all():
         expect(button).to_be_enabled()
     msg.get_by_text("Start from a photo", exact=True).click()
     cards = [h for h in msg.locator(CARD_H3).all_inner_texts() if h != "Rules for your sheets"]
@@ -741,7 +777,7 @@ with sync_playwright() as p:
     assert not errors, errors
 
     # "Ordinaire" face: very angular features are not denied, nor a marked jaw on a heavy build.
-    for model in ("GPT Image 2.5", "Seedream 5.0"):
+    for model in ("GPT Image 2.6", "Seedream 5.0 Pro"):
         face = clipboard_page(browser, errors)
         face.get_by_role("radio", name=model, exact=True).click()
         face.get_by_role("tab", name="Face").click()
@@ -799,7 +835,7 @@ with sync_playwright() as p:
     def light_of(t):
         return re.findall(r"Seamless[^\n]*", t)
 
-    for model in ("GPT Image 2.5", "Seedream 5.0"):
+    for model in ("GPT Image 2.6", "Seedream 5.0 Pro"):
         base, shown = side_body(model, "fat: 1, absStyle: 'four'")
         assert shown == 4 and "Sides of the torso" not in base, (model, shown)
         sides, _ = side_body(model, "fat: 1, absStyle: 'four', " + SIDES_SET)
@@ -814,7 +850,7 @@ with sync_playwright() as p:
         none, _ = side_body(model, "def: 'none', absStyle: 'auto'")
         none_sides, _ = side_body(model, "def: 'none', absStyle: 'auto', " + SIDES_SET)
         assert "Sides of the torso" in none_sides and "No visible muscle definition." not in none_sides, model
-        if model == "Seedream 5.0":
+        if model == "Seedream 5.0 Pro":
             assert "No visible muscle definition." in none, "the sentence the sides replace is still written without them"
         # PR #75 review: the line comes after the abdomen's; "Ligne centrale" loses its own "faint lines at the sides" to the side
         # lines; a part the reference outfit covers is not asked for (the one-piece covers the torso but the serratus, the top with
@@ -827,7 +863,7 @@ with sync_playwright() as p:
         assert line and "serratus" in line.group(0) and not any(w in line.group(0) for w in ("V-line", "outer edge", "obliques")), (model, piece)
         shorts, _ = side_body(model, "fat: 1, absStyle: 'four', bodyRef: true, refCover: 'sport', " + SIDES_SET)
         line = re.search(r"Sides of the torso: [^.\n]*", shorts)
-        assert line and "outer edge of the abs" in line.group(0) and ("V-line" in line.group(0)) == (model == "GPT Image 2.5"), (model, shorts)
+        assert line and "outer edge of the abs" in line.group(0) and ("V-line" in line.group(0)) == (model == "GPT Image 2.6"), (model, shorts)
         own, _ = side_body(model, "fat: 1, absStyle: 'four', bodyRef: false, refCover: 'onepiece', " + SIDES_SET)
         assert "clear V-line" in own, (model, "the user's own outfit may bare it")
         # owner's render, 2026-11-19: short legs never get the runner's "long" and "elongated" legs; average legs keep them
@@ -843,7 +879,7 @@ with sync_playwright() as p:
         cone, _ = side_body(model, "pres: 'f', bustShape: 'conical', chest: 3")
         assert "hang straight down behind the bust" not in cone, (model, cone)
         # PR #78 review (Sourcery): the conical bust keeps its own arm clause (Seedream only, as before)
-        assert ("the arms hang slightly forward, the back line clear; the arms stay behind the bust there, fully separate from it" in cone) == (model == "Seedream 5.0"), (model, cone)
+        assert ("the arms hang slightly forward, the back line clear; the arms stay behind the bust there, fully separate from it" in cone) == (model == "Seedream 5.0 Pro"), (model, cone)
     assert not errors, errors
 
     # Owner's render audit, 2026-11-19: "Aucune" back dimples and "Aucun" serratus said in positive words (Auto says nothing); belly fat
@@ -1183,7 +1219,7 @@ with sync_playwright() as p:
     assert back[1] == "PALE" and back[0] != "BOGUS" and back[2] != "nope", back
     io.close()
     SMOOTH_BACK = "the lower back smooth and evenly filled just above the glutes"
-    for model in ("GPT Image 2.5", "Seedream 5.0"):
+    for model in ("GPT Image 2.6", "Seedream 5.0 Pro"):
         smooth, _ = side_body(model, "fat: 1, backDimples: 'smooth'")
         auto_back, _ = side_body(model, "fat: 1, backDimples: 'none'")
         assert SMOOTH_BACK in smooth and SMOOTH_BACK not in auto_back and "dimples in the lower back" not in smooth, model
@@ -1206,7 +1242,7 @@ with sync_playwright() as p:
         fore, _ = side_body(model, "fat: 1, defArms: 'strong', forearms: 'big'")
         assert "strong, full, smooth forearms" in fore and "the wrists slim" in fore, (model, fore)
         # owner's render, 2026-11-23 (« avant bras vide »): on Seedream, big forearms are said in the first sentence too
-        if model == "Seedream 5.0":
+        if model == "Seedream 5.0 Pro":
             assert_lead(fore)
         assert not re.search(r"slender arms|Arm and shoulder muscles stay average-sized|dry and wiry|no muscle bulk|tendon visible|clearly separated forearm muscles|Definition from leanness|upper arms[^.;]*not bulky", fore), (model, fore)
         no_fore, _ = side_body(model, "fat: 1, defArms: 'strong'")
@@ -1221,7 +1257,7 @@ with sync_playwright() as p:
         sharp, _ = side_body(model, "fat: 2, defShoulders: 'strong', defBack: 'strong', delts: 'huge', biceps: 'big'")
         # owner's render, 2026-11-23 (« Pleins et lisses » at 52 kg, slim build: « le muscle gros et lisse est pas présent »): on a slim
         # build the smooth muscles never come with a "lean" frame, the hip bones or the ribs; without them the slim frame keeps its words
-        if model == "Seedream 5.0":
+        if model == "Seedream 5.0 Pro":
             slim_smooth, _ = side_body(model, "fat: 1, chest: 3, delts: 'big', musLook: 'smooth'")
             slim_dry, _ = side_body(model, "fat: 1, chest: 3, delts: 'big'")
             assert "Apart from the bust, a slim frame" in slim_smooth and "hip bones" not in slim_smooth, slim_smooth
@@ -1233,7 +1269,7 @@ with sync_playwright() as p:
         assert "full, rounded muscles under a thin" not in sharp and re.search(r"sharply|crisp shadows", sharp), (model, sharp)
         delts_only, _ = side_body(model, "fat: 1, def: 'subtle', delts: 'huge'")
         assert "no muscle bulk" not in delts_only, (model, delts_only)
-        if model == "Seedream 5.0":
+        if model == "Seedream 5.0 Pro":
             # PR #76 review (Codex): marked veins bring the hard light; with smooth muscles it stays on the veins alone
             veins, _ = side_body(model, "fat: 1, def: 'subtle', veins: 'strong', biceps: 'big', musLook: 'smooth'")
             assert "crisp shadows that bring out the veins" in veins and "crisp shadows on the muscles" not in veins, (model, veins)
@@ -1248,7 +1284,7 @@ with sync_playwright() as p:
         assert "a deep torso in profile" in deep and "torso in profile" not in side_body(model, "fat: 1")[0], (model, deep)
         cell, _ = side_body(model, "fat: 1, cellulite: 'light'")
         assert "a few small, shallow dimples, clearly visible in a full-body view" in cell, (model, cell)
-        if model == "Seedream 5.0":
+        if model == "Seedream 5.0 Pro":
             assert "with strong, muscular arms" in side_body(model, "fat: 1, triceps: 'big'")[0], model
             assert "with a small, soft pooch of fat just below the navel." in belly, (model, belly)
             pooch = side_body(model, "fat: 1, triceps: 'big', fatBelly: 1")[0]
@@ -1346,10 +1382,10 @@ with sync_playwright() as p:
         kept.evaluate(f"localStorage.setItem('fiche-perso-seedance-v1', JSON.stringify({{mode: 'person', style: 'photo', photo: false, model: 'gpt'{pick}}}))")
         kept.reload()
         kept.wait_for_timeout(300)  # the live engine rule (P53) would switch it right after the first render
-        expect(kept.get_by_role("radio", name="GPT Image 2.5", exact=True)).to_be_checked()
+        expect(kept.get_by_role("radio", name="GPT Image 2.6", exact=True)).to_be_checked()
     kept.evaluate("localStorage.clear()")
     kept.reload()
-    expect(kept.get_by_role("radio", name="Seedream 5.0", exact=True)).to_be_checked()
+    expect(kept.get_by_role("radio", name="Seedream 5.0 Pro", exact=True)).to_be_checked()
     assert not errors, errors
 
     # Seedream makes objects, places and animals from their GPT prompts, minus what only ChatGPT acts on: an earlier
@@ -1389,16 +1425,16 @@ with sync_playwright() as p:
         sd.close()
     # A GPT copy of the same animal, changed since, makes GPT build on it; Seedream names no earlier sheet.
     seen = clipboard_page(browser, errors)
-    seen.get_by_role("radio", name="GPT Image 2.5", exact=True).click()
+    seen.get_by_role("radio", name="GPT Image 2.6", exact=True).click()
     seen.get_by_role("radio", name="Animal", exact=True).click()
-    seen.get_by_role("button", name="Copy for GPT Image 2.5").first.click()  # the animal sheet
+    seen.get_by_role("button", name="Copy for GPT Image 2.6").first.click()  # the animal sheet
     seen.wait_for_function("window.writes.length === 1")
     seen.evaluate("() => window.writes[0]()")
     seen.wait_for_function(f"{SAVED}.headSig")
     seen.get_by_role("tab", name="Coat").click()
     seen.get_by_text("Long coat", exact=True).click()
     assert "the most recent animal sheet" in prompts(seen)[0]
-    seen.get_by_role("radio", name="Seedream 5.0", exact=True).click()
+    seen.get_by_role("radio", name="Seedream 5.0 Pro", exact=True).click()
     texts = prompts(seen)
     assert len(texts) == 2 and not any(chat_only.search(t) or "most recent" in t for t in texts), [t[:300] for t in texts]
     # A person's parts stay a person's, even after a person with a headless body and a shape guide: no retouch card, no
@@ -1416,12 +1452,12 @@ with sync_playwright() as p:
     for word in ("Choose the retouch", "shape guide", "bust shape", "Your three steps", "Combine head and body"):
         assert word not in text, word
     assert "The animal sheet: char_" in text
-    copy = pet.get_by_role("button", name="Copy for Seedream 5.0")
+    copy = pet.get_by_role("button", name="Copy for Seedream 5.0 Pro")
     sheet, close = copy.nth(0).element_handle(), copy.nth(1).element_handle()  # labels change to "Copied"
     sheet.click()
     pet.wait_for_function("window.writes.length === 1")
     pet.evaluate("() => window.writes[0]()")
-    expect(pet.get_by_text("Copied. Paste it into Seedream 5.0.")).to_be_visible()
+    expect(pet.get_by_text("Copied. Paste it into Seedream 5.0 Pro.")).to_be_visible()
     close.click()
     pet.wait_for_function("window.writes.length === 2")
     pet.evaluate("() => window.writes[1]()")
@@ -1554,7 +1590,7 @@ with sync_playwright() as p:
     saved = free.evaluate(SAVED)
     assert saved.get("sdIterOp") == "free" and not saved.get("sdIter"), saved
     assert not any("Combine these two reference sheets" in t for t in prompts(free))
-    expect(free.get_by_role("button", name="Copy for Seedream 5.0").nth(2)).to_be_disabled()
+    expect(free.get_by_role("button", name="Copy for Seedream 5.0 Pro").nth(2)).to_be_disabled()
     mobile_retouch = free.locator("div.fixed button", has_text=re.compile(r"^Retouch$"))
     expect(mobile_retouch).to_be_enabled()
     mobile_retouch.click()
@@ -1583,7 +1619,7 @@ with sync_playwright() as p:
 
     # A body copy before any head copy says that the head prompt was not copied yet.
     first = saved_page("headless: false, bodyRef: true")
-    first.get_by_role("button", name="Copy for Seedream 5.0").nth(1).click()
+    first.get_by_role("button", name="Copy for Seedream 5.0 Pro").nth(1).click()
     first.wait_for_function("window.writes.length === 1")
     first.evaluate("() => window.writes[0]()")
     expect(first.get_by_text(re.compile(r"^Copied\. You have not copied the head prompt yet"))).to_be_visible()

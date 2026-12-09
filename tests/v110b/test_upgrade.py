@@ -70,7 +70,7 @@ class Upgrade(unittest.TestCase):
             buttons.first.click()
         empty_edit = self.page.locator('pre[data-out="iter"]')
         if empty_edit.count() and not empty_edit.text_content().strip():
-            expect(empty_edit.locator("xpath=../..").get_by_role("button", name=re.compile(r"^(Copy for|Copier pour) Seedream 5\.0$"))).to_be_disabled()
+            expect(empty_edit.locator("xpath=../..").get_by_role("button", name=re.compile(r"^(Copy for|Copier pour) Seedream 5\.0 Pro$"))).to_be_disabled()
         texts = self.page.locator('pre:not([data-out="iter"]):visible, pre[data-out="iter"]:not(:empty):visible').all_text_contents()
         self.assertTrue(texts and all(t.strip() for t in texts), "missing prompt")
         return texts
@@ -169,7 +169,7 @@ class Upgrade(unittest.TestCase):
     def test_integration_requires_meaningful_fields(self):
         page = self.load(view="integ")
         self.assertEqual(page.locator("#integ-integAsset").count(), 1)
-        copy = page.get_by_role("button", name="Copy for Seedream 5.0", exact=True)
+        copy = page.get_by_role("button", name="Copy for Seedream 5.0 Pro", exact=True)
         expect(copy).to_be_disabled()
         page.locator("#integ-integAsset").fill("...")
         page.locator("#integ-integPlace").fill("on the pavement")
@@ -231,7 +231,7 @@ class Upgrade(unittest.TestCase):
             with self.subTest(model=model, source=source, target=target):
                 page = self.load(model=model, child=source != "Person", baby=source == "Baby")
                 page.evaluate("() => { window.writes = []; navigator.clipboard.writeText = () => new Promise(done => window.writes.push(done)); }")
-                page.get_by_role("button", name="Copy for " + ("GPT Image 2.5" if model == "gpt" else "Seedream 5.0"), exact=True).first.click()
+                page.get_by_role("button", name="Copy for " + ("GPT Image 2.6" if model == "gpt" else "Seedream 5.0 Pro"), exact=True).first.click()
                 page.wait_for_function("window.writes.length === 1")
                 page.get_by_role("radiogroup", name="Type", exact=True).get_by_role("radio", name=target, exact=True).click()
                 page.evaluate("async () => { window.writes[0](); await Promise.resolve(); }")
@@ -454,7 +454,7 @@ class Upgrade(unittest.TestCase):
                         self.prompts()
                         page.evaluate("navigator.clipboard.writeText = async () => {}")
                         # Keep the card indexes stable while a button temporarily reads "Copied".
-                        copy_label = "Copy for " + ("GPT Image 2.5" if model == "gpt" else "Seedream 5.0")
+                        copy_label = "Copy for " + ("GPT Image 2.6" if model == "gpt" else "Seedream 5.0 Pro")
                         copies = page.get_by_role("button", name=re.compile(r"^(" + re.escape(copy_label) + r"|Copied)$"))
                         copies.first.click()
                         expect(page.get_by_role("status")).to_contain_text("Copied")
@@ -548,7 +548,7 @@ Real photograph with natural skin, hair and fabric texture, natural color, fine 
                     before = self.prompts()
                     self.assertEqual(self.state()[key], signature, "keep the saved reference")
                     page.evaluate("navigator.clipboard.writeText = async () => {}")
-                    copies = page.get_by_role("button", name="Copy for " + ("GPT Image 2.5" if model == "gpt" else "Seedream 5.0"), exact=True)
+                    copies = page.get_by_role("button", name="Copy for " + ("GPT Image 2.6" if model == "gpt" else "Seedream 5.0 Pro"), exact=True)
                     copies.nth(1).click()
                     expect(page.get_by_text(re.compile(r"^(Copied\. )?The face has changed"))).to_have_count(0)
                     copies.first.click()
@@ -620,7 +620,7 @@ Real photograph with natural skin, hair and fabric texture, natural color, fine 
                 texts = self.prompts()
                 self.assertEqual(len(texts), 1 if extra.get("baby") else 2)
                 self.assertNotRegex("\n".join(texts), r"conversation|this message|GENERATION LIMIT|regenerate|Lena|undefined|NaN")
-                for button in page.get_by_role("button", name="Copy for Seedream 5.0", exact=True).all():
+                for button in page.get_by_role("button", name="Copy for Seedream 5.0 Pro", exact=True).all():
                     expect(button).to_be_enabled()
                 if extra.get("child"):
                     lead = "3D animated feature film character image" if extra["style"] == "3d" else "2D animation character model sheet illustration"
@@ -649,7 +649,7 @@ Real photograph with natural skin, hair and fabric texture, natural color, fine 
                     self.assertEqual("Image 2 is a photo" in body, photo2)
                     self.assertEqual("; 2. your photo." in body_card.inner_text(), photo2)
                 page.evaluate("() => { window.copied = []; navigator.clipboard.writeText = async text => { window.copied.push(text); }; }")
-                buttons = page.get_by_role("button", name="Copy for Seedream 5.0", exact=True).element_handles()
+                buttons = page.get_by_role("button", name="Copy for Seedream 5.0 Pro", exact=True).element_handles()
                 buttons[0].click()
                 expect(page.get_by_role("status")).to_contain_text("your photo or photos" if photo2 is None else "your photo as image 1")
                 buttons[1].click()
@@ -785,7 +785,7 @@ Real photograph with natural skin, hair and fabric texture, natural color, fine 
         page = self.load(headless=True, sdIterOp="free", sdIter="")
         page.set_viewport_size({"width": 320, "height": 844})
         self.prompts()
-        expect(page.get_by_role("button", name="Copy for Seedream 5.0", exact=True).nth(2)).to_be_disabled()
+        expect(page.get_by_role("button", name="Copy for Seedream 5.0 Pro", exact=True).nth(2)).to_be_disabled()
         page.evaluate("() => { window.copied = []; navigator.clipboard.writeText = async text => { window.copied.push(text); }; }")
         button = page.locator("div.fixed.inset-x-0.bottom-0").get_by_role("button", name="Retouch", exact=True)
         expect(button).to_be_enabled()
@@ -804,7 +804,7 @@ Real photograph with natural skin, hair and fabric texture, natural color, fine 
                                  marks="a tattoo reading HELLO on the left cheek")
                 self.assertIn("emerald velvet jacket", self.prompts()[0].lower())
                 page.evaluate("() => { navigator.clipboard.writeText = async text => {}; }")
-                label = "Copy for " + ("GPT Image 2.5" if model == "gpt" else "Seedream 5.0")
+                label = "Copy for " + ("GPT Image 2.6" if model == "gpt" else "Seedream 5.0 Pro")
                 copies = page.get_by_role("button", name=re.compile("^(" + re.escape(label) + "|Copied)$"))
                 copies.first.click()
                 expect(page.get_by_role("status")).to_contain_text("Copied")
@@ -874,7 +874,7 @@ Real photograph with natural skin, hair and fabric texture, natural color, fine 
                 page = self.load(model=model, photo=True, photoClothes=False, outfitFree=True,
                                  outfitText="green cotton shirt", marks="a tattoo reading HELLO on the cheek")
                 self.prompts()
-                label = "Copy for " + ("GPT Image 2.5" if model == "gpt" else "Seedream 5.0")
+                label = "Copy for " + ("GPT Image 2.6" if model == "gpt" else "Seedream 5.0 Pro")
                 copies = page.get_by_role("button", name=re.compile("^(" + re.escape(label) + "|Copied)$"))
                 page.evaluate("() => { navigator.clipboard.writeText = async text => {}; }")
                 copies.first.click()
@@ -1123,7 +1123,7 @@ Real photograph with natural skin, hair and fabric texture, natural color, fine 
             expect(page.get_by_label(field, exact=True)).to_have_value(name)
             hint = page.get_by_text(re.compile("^Automatically chosen model:"))
             expect(hint).to_contain_text("animals, objects and places")
-            page.get_by_role("radio", name="GPT Image 2.5", exact=True).click()
+            page.get_by_role("radio", name="GPT Image 2.6", exact=True).click()
             expect(hint).to_have_count(0)
             expect(page.get_by_label(field, exact=True)).to_have_value(name)
             page.get_by_role("button", name=reset, exact=True).click()

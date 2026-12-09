@@ -38,7 +38,7 @@ with sync_playwright() as p:
     page.goto(page_path.resolve().as_uri())
 
     prompts, unsupported = {}, set()
-    for model in ["GPT Image 2.5", "Seedream 5.0"]:
+    for model in ["GPT Image 2.6", "Seedream 5.0 Pro"]:
         page.get_by_role("radio", name=model, exact=True).click()
         for subject in ["Person", "Animal", "Object"]:
             radio = page.get_by_role("radiogroup", name="Type").get_by_role("radio", name=subject, exact=True)
@@ -53,7 +53,7 @@ with sync_playwright() as p:
                 unsupported.add(f"{model} / {subject}")
             prompts[f"{model} / {subject}"] = texts
     # Fresh contexts keep the established adult/animal/object sequence unchanged.
-    for model, code in [("GPT Image 2.5", "gpt"), ("Seedream 5.0", "seedream")]:
+    for model, code in [("GPT Image 2.6", "gpt"), ("Seedream 5.0 Pro", "seedream")]:
         for subject in ("Child", "Baby"):
             page = browser.new_page(viewport={"width": 1440, "height": 1000})
             page.route(re.compile(r"^https://fonts\.(googleapis|gstatic)\.com/"), lambda route: route.fulfill(body=""))
@@ -70,7 +70,7 @@ with sync_playwright() as p:
             prompts[f"{model} / {subject}"] = texts
             page.close()
     # A place (v137: its own type, a house, an interior or an outdoor location), from a fresh page: its default prompts.
-    for model, code in [("GPT Image 2.5", "gpt"), ("Seedream 5.0", "seedream")]:
+    for model, code in [("GPT Image 2.6", "gpt"), ("Seedream 5.0 Pro", "seedream")]:
         page = browser.new_page(viewport={"width": 1440, "height": 1000})
         page.route(re.compile(r"^https://fonts\.(googleapis|gstatic)\.com/"), lambda route: route.fulfill(body=""))
         page.add_init_script(SEED)

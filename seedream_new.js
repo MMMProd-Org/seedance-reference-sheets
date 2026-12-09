@@ -9,6 +9,14 @@ var sdLang = "fr",
 function sdT(fr, en) {
   return "en" === sdLang ? en : fr;
 }
+/* owner, 2026-12-09 (« change GPT Image 2.5 par 2.6 », « on reste sur Seedream 5.0 Pro », « ajouter nano banana 3 qu'on personnalisera au
+   fur et à mesure des découvertes de soucis », « pour le moment nano banana réagit de la même façon que seedream »): the engines' names,
+   in one place (patch_new.py reads them here and renames every displayed name at the end of the build). Nano Banana is a third choice of
+   the model switch that keeps t.model "seedream" (same prompts, same rules) with t.sdNano set: only its name and its notice differ. */
+var SD_ENG = { gpt: "GPT Image 2.6", seedream: "Seedream 5.0 Pro", nano: "Nano Banana 3" };
+function sdEngName(t) {
+  return "seedream" === t.model ? (t.sdNano ? SD_ENG.nano : SD_ENG.seedream) : SD_ENG.gpt;
+}
 /* GPT audit of v1.14.1 (F07, reproduced by reading the save effect): a failed localStorage write (blocked storage, private window) was
    caught silently and every change was lost on reload. A visible banner says so and points to « Exporter »; it goes at the next
    successful save. Outside React: it must show even when the failure repeats on every render. */
@@ -2439,7 +2447,7 @@ function sdIntegTool(t, n, h) {
           (0, l.jsxs)("div", {
             className: "rounded-xl border p-3 text-sm",
             children: [
-              (0, l.jsx)("p", { className: "text-muted-foreground", children: sd ? "À joindre dans Seedream, dans cet ordre" : "À joindre dans GPT Image 2.5, dans cet ordre" }),
+              (0, l.jsx)("p", { className: "text-muted-foreground", children: sdT("À joindre dans ", "To attach in ") + sdEngName(t) + sdT(", dans cet ordre", ", in this order") }),
               (0, l.jsx)("p", { className: "font-semibold", children: "1. la plaque (photo du tournage) ; 2. l'asset ; 3 et suivantes, facultatif : d'autres vues du même asset." }),
               (0, l.jsx)("p", { className: "mt-1 text-muted-foreground", children: sd ? "Format : identique à l'image 1." : "Format : celui de l'image 1, à vérifier sur le résultat." }),
             ],
@@ -2453,7 +2461,7 @@ function sdIntegTool(t, n, h) {
             },
             className:
               "inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-base font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-40 tape-chip hover:brightness-105",
-            children: sd ? "Copier pour Seedream 5.0" : "Copier pour GPT Image 2.5",
+            children: sdT("Copier pour ", "Copy for ") + sdEngName(t),
           }),
           ready ? null : (0, l.jsx)("p", { className: "text-sm text-muted-foreground", children: "Remplis l'asset et l'emplacement." }),
           (0, l.jsx)("p", { className: "text-sm", children: sdLen(txt, sd) }),
