@@ -240,7 +240,7 @@ with sync_playwright() as p:
     sd_prompts = eng.locator(outs).all_text_contents()
     assert len([x for x in sd_prompts if x]) >= 2, sd_prompts
     eng.get_by_role("radio", name="Nano Banana 3", exact=True).click()
-    expect(eng.locator("#sd-nano-note")).to_have_text(re.compile(r"^Nano Banana 3 uses Seedream 5\.0 Pro's prompts for now.*It may block body sheets more often: if so, switch to Seedream 5\.0 Pro\. It also pulls extreme bodies toward the average .*for those bodies, use Seedream 5\.0 Pro\.$"))
+    expect(eng.locator("#sd-nano-note")).to_have_text(re.compile(r"^Nano Banana 3 uses Seedream 5\.0 Pro's prompts for now.*It may block body sheets more often: if so, switch to Seedream 5\.0 Pro\. It also pulls extreme bodies toward the average .*for those bodies, use Seedream 5\.0 Pro\. On very large glutes, it adds cellulite even when none is asked: for those bodies too, use Seedream 5\.0 Pro\.$"))
     expect(eng.get_by_text(re.compile(r"to generate in Nano Banana 3\. "))).to_be_visible()
     assert eng.locator(outs).all_text_contents() == sd_prompts
     saved = eng.evaluate(SAVED)
@@ -253,7 +253,7 @@ with sync_playwright() as p:
     expect(eng.get_by_role("radio", name="Nano Banana 3", exact=True)).to_be_checked()
     set_lang(eng, "Français", "fr")
     expect(eng.locator("#sd-engine-why")).to_have_text(re.compile(r"^Pourquoi Seedream 5\.0 Pro : .*Il reste notre référence\."))
-    expect(eng.locator("#sd-nano-note")).to_have_text(re.compile(r"^Nano Banana 3 reprend pour l'instant les prompts de Seedream 5\.0 Pro"))
+    expect(eng.locator("#sd-nano-note")).to_have_text(re.compile(r"^Nano Banana 3 reprend pour l'instant les prompts de Seedream 5\.0 Pro.*Sur des fessiers très volumineux, il ajoute de la cellulite même quand elle n'est pas demandée\s:\spour ces corps aussi, utilise Seedream 5\.0 Pro\.$"))
     set_lang(eng, "English", "en")
     eng.get_by_role("radio", name="GPT Image 2.6", exact=True).click()
     expect(eng.locator("#sd-nano-note")).to_have_count(0)
