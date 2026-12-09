@@ -12,154 +12,306 @@ Read it before any change (`AGENTS.md`).
 - Do not try again what is marked **DOES NOT WORK** or **REJECTED** without a new reason, written in a new entry.
 - Keep this file under 50,000 bytes and 2,000 lines, each line under 2,000 characters, so that one Read returns it whole (`tests/test_prompt_log_gate.py` checks it). Past that, move the oldest entries, whole, to `docs/PROMPT-LOG-ARCHIVE.md`, and leave one line for each here: its title, its status and its lesson.
 
+## 2026-11-24 · Blender agent · Person, "Agent 3D" (bust): V11 checks the areola mask, and a tint alone
+
+**RULE** (review of PR #100). With only « Bord » set, or only « Teinte », V11 read `par côté : .` with no criterion, and a tint alone also printed `Noms  déjà pris`. V11 now checks `masque vrai` (`mask true`) whenever an edge or outline is set, with `, G ≠ D` for « Irrégulière » (in place of `contours G ≠ D`); with a tint alone it checks `maillage des aréoles inchangé` and step M no longer names vertex groups to reserve. Import now drops an "Agent 3D" chip value outside its list. The longest settings: 9,998 characters in French.
+
+## 2026-11-24 · Blender agent · Person, "Agent 3D" (bust): an areola setting left on Auto keeps the mesh's own
+
+**RULE** (review of PR #100). With the areola size on Auto, setting only « Bord » asked a disc centred on C, and setting only « Forme » asked weight 1 inside, 0 outside: the setting left on Auto overrode the mesh's own outline or edge, although its hint says the prompt says nothing of it. The mask now reads `contour du mesh` (`the mesh's outline`) for an outline left on Auto and `bord du mesh` (`the mesh's edge`) for an edge left on Auto. With a size set, the disc and the weight 1 inside, 0 outside stay, as the size already asked them. The longest settings are unchanged (9,994 characters in French).
+
+## 2026-11-24 · Image edit (engine not stated) · Person, "Agent 3D" (bust) as an edit prompt: « Fondu, sans anneau », two renders
+
+**WORKS** for the edge in render 2, **LEAD** overall: one render of two (owner's two renders, 2026-11-24, local build v1.15.0-pre at commit 2b44bb7, the settings of the « Net » entry with « Fondu », prompt line `aréoles pâles, presque couleur de peau ; bord fondu, sans anneau ; pas rondes : un peu ovales, mamelon décentré, les deux différentes`). Render 1: the areola on the screen's left still shows a concentric ring, a lighter band then a darker rim, like a target; the one on the right is blended, a little oval, nipple slightly off-centre. Render 2: both areolas blended into the skin with no ring or drawn rim, pale, the two different (the left fainter, the right pinker), outlines not round. Three areolas of four without a ring, against one in six with `bord fondu` alone: naming the ring helps. A render with a ring is still possible; keep the one without, or retouch the ringed side by hand.
+
+## 2026-11-24 · Image edit (engine not stated) · Person, "Agent 3D" (bust) as an edit prompt: « Fondu », two renders
+
+**DOES NOT WORK** for the edge (owner's two renders, 2026-11-24, local build v1.15.0-pre, the settings of the entry below with « Fondu » in place of « Net », as asked). Render 1: the areola on the screen's left still ringed by a thin darker line inside its edge, the one on the right soft-edged and a little irregular, as with « Net ». Render 2: both areolas larger (about 0.4 of the breast's width), round, each with a sharp, darker rim and a grainy inside, the rim showing as a drawn circle in both profiles. Across the three renders, one areola in six has the blended edge of the owner's photo; `bord fondu` (two words, the prompt box being full) did not remove the ring. **RULE**: « Fondu » now says `bord fondu, sans anneau` (`blended edge, no ring`); `bord inégal` leaves « Irrégulière » to keep the box under 10,000 characters. **TO TEST**, one render; if the ring stays, the owner's hand retouch (agreed stop).
+
+## 2026-11-24 · Image edit (engine not stated) · Person, "Agent 3D" (bust) as an edit prompt: tint, edge and outline, first render
+
+**LEAD** (owner's render, 2026-11-24, local build v1.15.0-pre, his body sheet edited with the agent prompt; « Grandes », « Plate », « Pâles », « Net », « Irrégulière », nipples Auto). Pale pink areolas, about a third of the breast's width in the front view (about 37 px for 107 px, read on the enlarged crop), flush. The two differ: the one on the screen's right a little irregular, softer at the edge, the nipple slightly off its centre; the one on the screen's left a regular disc ringed by a thin, sharp darker line, the nipple centred. « Net » gave that drawn ring, unlike the owner's photo (edge blended in). **TO TEST**: the same with « Fondu ».
+
+## 2026-11-24 · Blender agent and Seedream 5.0 · Person, "Agent 3D" (bust): the areola's tint, edge and outline
+
+**RULE** (owner, 2026-11-24, a photo of a real bust: « est ce que le HTML peut prévoir ce genre d'areole ? », « l'aréole n'est pas parfaite elle est un peu tordu »; « oui envoie le html ensuite pas besoin d'envoyer sur github avant la validation »). Three settings in the « Agent 3D » card, Auto by default (the prompt unchanged): « Teinte de l'aréole » (Pâles, Rosées, Foncées), « Bord de l'aréole » (Fondu, Net), « Forme de l'aréole » (Ronde, Irrégulière). The context line, read by an image model, adds e.g. `pale areolas, almost skin-coloured; blended edge; not round: slightly oval, uneven edge, nipple off-centre, the two different`. The Blender agent draws the edge and the outline in the areola vertex groups (`mask areole_G, areole_D: ellipse 0.85, wavy edge, off-centre, L ≠ R, weight 1→0 from 0.85 to 1.15 r`), checks `outlines L ≠ R`; the tint stays texture work, out of its scope. No published data read on an areola's tint, edge or outline: design choices. The longest agent prompt stays under 10,000 characters (9,994 in French). **TO TEST** on a render, local build only (not pushed, owner's validation first).
+
+## 2026-11-24 · GPT Image 2.5 and Seedream 5.0 · Animal sheet: the eyes asked only in the views that show them
+
+**RULE** (GPT's audit of v1.14.1, F05, a framing note, no render; owner: « fait ce qu'il faut en mode dev senior lead architect »). The animal sheet asked `The head is clearly visible in every view, with its eyes, ears and markings readable`, with a rear view among the four: the eyes cannot show there unless the head turns to the camera. Now `The head is clearly visible in every view, with its ears and markings readable, and its eyes in the views that show them`. Nothing new on the head's direction. Golden prompts change by these words (Animal, both engines). **TO TEST** on a render: the rear view shows the back of the head.
+
+## 2026-11-24 · GPT Image 2.5 and Seedream 5.0 · Object, vehicle: the stated state wins over the closed doors
+
+**RULE** (GPT's audit of v1.14.1, F03, reproduced in Chromium; owner: « fait ce qu'il faut en mode dev senior lead architect »). With « État du moment » `left front door open`, a car's sheet said `Current state ...: left front door open.` and then `all doors, hood and trunk closed`. With a state written, the presentation's closed openings now read `... closed, except an opening the current state above names as open; every other one stays closed` (car, boat, aircraft, tracked and other vehicles); with none, unchanged. Both engines. **TO TEST** on a render: the named door open, the others closed.
+
+## 2026-11-24 · GPT Image 2.5 and Seedream 5.0 · Object without a photo or a real model: lettering it asks for is allowed
+
+**RULE** (GPT's audit of v1.14.1, F04, reproduced in Chromium; owner: « fait ce qu'il faut en mode dev senior lead architect »). An original object whose description or « Marques et détails » ask for lettering (`HELLO printed in large black letters on the front`) ended with `No text, labels, numbers, watermarks or logos anywhere in the image.`, forbidding it. With the lettering words the person's marks already use (v94: `reading`, `letters`, `text`, a quoted word...), it now ends `No captions, labels, panel numbers, watermarks or logos added to the image; the only lettering is the one described above.`; without them, or with them only negated (`no text`), it keeps `No text`. A photo or a real model keeps its own ending. Both engines. **TO TEST** on a render: the word drawn, no caption added.
+
+## 2026-11-24 · Interface · Export and import: the values the app saves itself come back
+
+**RULE** (GPT's audit of v1.14.1, F01, reproduced in Chromium; owner: « fait ce qu'il faut en mode dev senior lead architect »). No prompt change. A GPT head copy records the beauty level and the corpulence it was made with (`headLooks`, `headFat`: numbers, or `2/3` with the face fat) in fields whose default is `""`; the import checked them against that type, dropped them (« 2 values outside the possible choices »), and the load filled them from the current settings, so after a change of looks the next head prompt changed its strategy. They now pass as a number or a text, and a head copy saved before these fields existed gets each missing one on its own, never overwriting the other. Found on the way, on the owner's own exports (`planches_perso_2026-11-23_*.json`): the eye and nose sliders save `xsmall`, `medium`, `xnarrow`, `xwide`, absent from the old chip lists the import checked, so « Taille des yeux » and « Nez, largeur » came back as Auto (his three files: eyes « Moyens » lost, « 1 value outside the possible choices »). Both fixed; an export now imports with no value announced outside the choices.
+
+## 2026-11-24 · GPT Image 2.5 and Seedream 5.0 · Person, headless body sheet: the marks typed by hand, kept unless they sit on the face
+
+**RULE** (GPT's audit of v1.14.1, F02, reproduced in Chromium; owner: « fait ce qu'il faut en mode dev senior lead architect »). Since v134 (glasses typed in « Autres signes distinctifs » brought the head back) a headless body sheet left out every part of the marks with a face word, so `small eye tattoo on the left forearm` and the tattoo of `a scar on the left cheek and a dragon tattoo on the right forearm` were lost. Now a part is left out only when it sits on the face (a face word after a place word: `on the left cheek`, `around the eyes`), is worn on it (glasses, earrings, beard) or names a face part and no body part; a part with a face word is first split at "and" or "with" when one piece sits on the face or is a face trait of its own (`blue eyes`, not `a tattoo of an eye`), the pieces kept naming a body part, a bare place taking the face piece's mark (`a scar on the left cheek and right forearm` → `a scar on the right forearm`); a worn item as a tattoo's motif stays (`a tattoo of sunglasses on the right forearm`). Kept: both tattoos above, `a tattoo of an eye and a rose on the left forearm`; still left out: `wears prescription glasses`, `a mole under the left eye`, the `blue eyes` of `blue eyes and a scar on the right knee`. Both engines; the head sheet keeps the marks as typed. **TO TEST** on a render: the eye tattoo on the forearm of a headless sheet, no head drawn.
+
+## 2026-11-24 · GPT Image 2.5 · Person, head sheet: the image comes out 16:9 although the prompt asks 2.7:1
+
+**LEAD** (owner, 2026-11-24, his GPT head sheets: « pour F06 c 16:9 mais en terme de résolution je ne sais pas »). GPT's audit of v1.14.1 (F06) noted that the adult GPT head sheet asks `A wide panoramic landscape image, 2.7:1 aspect ratio` (v134) and that BytePlus limits Seedance 2.5 reference images to a width/height of [0.4, 2.5] (BytePlus, Seedance 2.5 tutorial, Image requirements). His files come out 16:9 (1.78:1), inside that range: no change. The card's Format line already says to check the image obtained. Resolution not known; whether the 2.7:1 words still change the panels is not measured.
+
+## 2026-11-24 · Seedream 5.0 · Person, « Retouche ventre » card at « Très léger » on the target-B sheet (v1.14.1)
+
+**LEAD** (owner's renders, 2026-11-24: his B2 body sheet, then the card three times with it as image 1; settings `planches_perso_2026-11-23_B2.json`: belly fat « Légère », the card's pooch « Très léger » `about half a finger's width`, no depth). Measured against the sheet, L = 284 px: below the navel the front line 15 to 19 px forward in the left profile on both renders (about 0.07 L, about 2 cm for about 1 cm asked); the right profile 2 to 5 px (render 1) and 11 to 15 px (render 2). It starts about halfway between the underband and the navel (3 to 11 px there, against `at and above the navel the belly line keeps its place`), is fullest at the waistband, then tapers smoothly into the tanga to 0 about 40 px lower: no step or fold at the waistband. The front and back views keep their width (±2 px). The third render (« elle fait partie du prompt … a tendance à rater d'un coup les choses ou à changer les choses ») kept nothing: wider panels with no gaps, a softer, less muscular body, so it cannot be measured against the sheet; one edit in three thrown away. The same amounts as the curve on his 63 kg sheet (entry below): the card is reproducible on a second body, still about twice the size asked, and the two profiles can disagree.
+
+## 2026-11-23 · Seedream 5.0 · Person, « Retouche ventre » card: a red line when its pooch is « Aucun » with belly fat
+
+**RULE** (owner, 2026-11-23: « du coup on corrige on fait quoi ? », after the review of the target-B settings: belly fat « Légère », the card's pooch on « Aucun », sharp abs, the configuration of the « DOES NOT WORK » entry below). Interface text only, no prompt changes: with « Graisse : ventre » from « Légère » and the card's « Bidon sous le nombril » on « Aucun », the card says in red `Sans bidon dans cette retouche, Seedream n'en dessine presque pas : « Graisse : ventre » seule a donné 0 à 3 px de profil (2 rendus mesurés), comme sans bidon. Pour un petit bidon, mets « Très léger ».` It goes as soon as a pooch is chosen.
+
+## 2026-11-23 · Blender agent and Seedream 5.0 · Person, "Agent 3D : fesses": the opening line
+
+**RULE** (owner, 2026-11-23, his edit of the start: « attends autre chose pour le bas, j'ai changé une partie juste le début, ça par ça, fais le changement »). The context line now breaks after the bottom (`Il porte un bas de maillot tanga ou un string.`) and the goal reads `Objectif : version enlever le bas, au repos, debout, …` instead of `Objectif : version nue des fesses, …`, his words as written; English `Goal: the version with the bottom removed, …`. **TO TEST**.
+
+## 2026-11-23 · Seedream 5.0 · Person, body sheet: « Cuisses : Fines » says narrow thighs, only the thighs
+
+**RULE** (owner's two renders, the same settings but « Cuisses » on « Fines » then « Moyennes »: « quand je mets jambe mince ça fait mincir tout le corps »). With « Fines », the shoulders, arms and bust came out smaller as well, while the only clause that changed was `average, proportionate thighs that taper clearly to the knees, not bulky` → `slim thighs, clearly narrower than the hips`. One pair of renders: the cause may also be the draw; the 2026-10-28 entry already saw `slim` said in one place slim the whole body. On Seedream, « Fines » and « Très fines » now say `narrow thighs` and `very narrow thighs`, never `slim` or `lean`, followed by `only the thighs are narrow: the shoulders, arms, bust and waist keep the size set above`. The « Key proportions » line says `narrow thighs` and `very narrow thighs` too. GPT unchanged. **TO TEST**: the same pair again.
+
+## 2026-11-23 · Seedream 5.0 · Person, body sheet: the card's pooch as one curve, at « Très léger » (PR #87 build)
+
+**LEAD** (owner's two renders on his sheet with « Graisse : ventre » on « Légère »: « un tout petit peu pendouillant »). Against that sheet, in profile: the front line 14 to 18 px forward below the navel (left, about 2 cm, for about 1 cm asked), 11 to 15 px and 5 to 8 px (right); it now rises from the navel and its top is spread, and the step back in at the waistband is 5 to 13 px over about 2 cm of height, against 19 to 23 px at once before. The shape is better and the fold over the waistband smaller, still there; the amount is still about twice the one asked. Agreed stop: no further wording; the last of the fold by hand on the better render.
+
+## 2026-11-23 · Seedream 5.0 · Person, body sheet: the pooch drawn in the sheet, « Graisse : ventre » on « Légère » (v1.12.0)
+
+**DOES NOT WORK** (owner's two renders, the card's pooch on « Aucun »). The prompt said `and a small, soft pooch of fat just below the navel` in its first sentence and `a small, smooth bulge of soft fat that rounds the lower belly slightly forward in profile`; the rest of the sheet asks for sharp abs (`clear shadow lines`, the outer grooves « Marquées »). Measured in profile, the lower belly past the line of the upper abs: 0 to 3 px (up to 0.01 L), as on his sheet without any pooch (0 to 1 px); the card at « Très léger » had given 14 to 19 px. « Visible » would trade the sharp upper abs for the pooch (`only as soft shapes under the belly fat`). **LEAD**: the card with the curve of the entry below, at « Très léger », on this sheet.
+
+## 2026-11-23 · Seedream 5.0 · Person, body sheet: the pooch as one curve into the waistband, no sag
+
+**RULE** (the owner's renders below). The card's pooch is now `one smooth, shallow curve of soft fat that starts at the navel and runs down into the bottom's waistband, its fullest point about a third of the way from the navel to the waistband`, and `the waistband sits on the curve without cutting into it: no fold, no crease, no overhang, nothing hanging over the waistband`. With a pooch, `natural flesh that settles with gravity like the rest of the body` becomes `the rounder lower belly is natural, firm flesh that holds its shape, no sag, and every other part keeps its own shape and drop from image 1`; depth alone keeps it. The depth's `, apart from the pooch` becomes `, apart from the rounder lower belly`. **TO TEST**. The owner is first trying the pooch in the body sheet itself (« Graisse : ventre » on « Légère », the card's pooch on « Aucun »).
+
+## 2026-11-23 · Seedream 5.0 · Person, body sheet: the card at « Très léger » without depth (v1.12.0)
+
+**DOES NOT WORK** (owner's two renders on his 63 kg sheet: « l'histoire du ventre c'est vraiment bizarre », « on dirait une langue qui pendouille »). Asked `about half a finger's width` (about 1 cm). Measured in L (281 px): render 1, the left profile's front line 0.09 to 0.11 L forward from the navel down (25 to 30 px, about 3.5 cm), the right 0.04 to 0.06 L; render 2, 0.05 to 0.09 L (left), up to 0.07 L (right). In all four profiles the fullest point sits just above the waistband, then the line steps 0.07 to 0.08 L back in at the waistband: a fold hanging over it. The amount is two to three times the one asked, so a smaller word does not give a smaller pooch.
+
+## 2026-11-23 · Seedream 5.0 · Person, body sheet: the card at « Léger » and +33 % on the 63 kg sheet (test build)
+
+**DOES NOT WORK** (owner's render: « le ventre plus gros ça fait ridicule pourtant j'ai mis léger »). On his 63 kg sheet (« Moyenne », biceps « Développés »), the card with `about a finger's width` and `about a third deeper`, measured in L (285 px): the front line 0.06 to 0.09 L forward around the navel in the left profile, up to 0.06 L in the right; the back 0.03 to 0.05 L out (left), 0.01 to 0.03 L (right). Fifth render where the depth goes mostly to the belly. **RULE** (owner: « mettre en rouge … au lieu de régler les problèmes par le delete »): the card's added depths are drawn in red with a warning (PR #86).
+
+## 2026-11-23 · Seedream 5.0 · Person, body sheet: « Pleins et lisses » without « lean frame », at 52 kg (test build)
+
+**DOES NOT WORK** at 52 kg (owner's two renders with the change: `Apart from the bust, a slim frame: slender legs, visible collarbones.`). The body came out drier still: eight abs where four are asked, striated deltoids, veins on the forearms and hands (no vein line). The rest of the sheet still asks for definition (`Slim and toned`, `clear shadow lines`, `thick, very muscular obliques`, `a clear V-line`). **TO TEST**: « Moyenne » at 64 kg, « Veines : Aucune », obliques and V on Auto.
+
+## 2026-11-23 · Seedream 5.0 · Person, body sheet: « Pleins et lisses » never with a lean frame
+
+**RULE** (the owner's body sheet below, « Pleins et lisses » at 52 kg). Smooth muscles need their layer of fat, so with « Pleins et lisses » a slim build (« Mince », « Très mince ») no longer says `lean`, the hip bones or the ribs. Before: `Apart from the bust, a lean frame: slender legs, visible collarbones and hip bones.`; after: `Apart from the bust, a slim frame: slender legs, visible collarbones.` Without « Pleins et lisses » nothing changes. **TO TEST**, with « Moyenne » at 60 to 64 kg, biceps and triceps « Développés », « Veines : Aucune »: large, smooth arms.
+
+## 2026-11-23 · Seedream 5.0 · Person, body sheet: the « Ventre et torse » card at « Léger » and +33 % (v1.8.0)
+
+**DOES NOT WORK** (owner's render, 2026-11-23: « le bidon léger on dirait marqué »). The card on the body sheet of the entry below, `about a finger's width` and `about a third deeper`, measured in L (284 px, underband to crotch): below the navel the front line 0.11 L forward in the left profile (31 px, about 4 cm), 0.08 L in the right; above the navel 0.06 to 0.08 L forward (left), 0.02 to 0.07 L (right), against `at and above the navel the belly line keeps its place`; the back 0.03 L further in at the ribs and 0.03 to 0.04 L further out at the waistband (left), unchanged (right). Depth at the navel +25 % (left), +17 % (right), mostly at the front: the depth added to the pooch, so « Léger » looks « Marqué ». Fourth render where the depth goes to the front. **LEAD**: the pooch alone, without depth.
+
+## 2026-11-23 · Seedream 5.0 · Person, body sheet: « Pleins et lisses » at 52 kg (v1.8.0)
+
+**DOES NOT WORK** (owner's render, 2026-11-23: « je trouve que ça ne marche pas du tout », « le muscle gros et lisse est pas présent »). The sheet: 163 cm, about 52 kg, « Mince » (`Slim and toned`, `Apart from the bust, a lean frame: slender legs, visible collarbones and hip bones`), « Pleins et lisses », biceps « Moyens », triceps « Développés », no vein line: a dry body, the abs, the back and the forearm tendons sharp, the arms not large.
+
+## 2026-11-23 · Seedream 5.0 · Person, body sheet: « Avant-bras » at « Développés » and « Très développés » (test build)
+
+**LEAD** (owner's two renders, 52 kg, « Mince », « Pleins et lisses »: « j'ai essayé avec développés je vois pas de différence notable »). Front view, screen-left arm: just below the elbow 71 to 75 px against 64 to 69 px on his earlier render without the setting (+8 to 10 %), the wrist 35 to 36 px in all; the two levels within 5 px of each other. Then at 63 kg, « Moyenne », biceps « Développés » (owner: « avant bras vide »): the forearms still thin next to the biceps. **RULE**: on Seedream, big forearms are now also said in the first sentence, after the muscular arms (`with strong, muscular arms and thick forearms`; « Très développés »: `very thick forearms`). **TO TEST**.
+
+## 2026-11-23 · GPT Image 2.5 and Seedream 5.0 · Person, body sheet: « Avant-bras »
+
+**RULE** (owner, 2026-11-23: « il y a pas de curseur pour le grossir ou pas », « juste avant le poignet, celui qui sert à serrer la main », « oui fais-le »). A chip row « Avant-bras » after « Triceps »: Auto says nothing (prompts unchanged), Fins `slim forearms`, Moyens `moderate forearms`, Développés `strong, full, smooth forearms: the muscles on the inner side and along the thumb side rounded just below the elbow, the wrists slim`, Très développés `very thick, smooth forearms: ... full and rounded from the elbow to past the middle of the forearm, the wrists slim`. Seedream: in the Muscles line, after the arms; GPT: a `Forearms:` item of its own. The grip muscles' bulk sits in the upper forearm, so the size is asked there, smooth, with slim wrists: on the owner's 2026-11-23 render (no vein line) the forearms showed tendons and veins. From « Développés » up the forearms count as big arms: no `not bulky`, `slender arms`, `Arm and shoulder muscles stay average-sized` or GPT's wiry phrases, and the body light treats them as big arms. **TO TEST** on Seedream 5.0, with « Veines : Aucune ».
+
+## 2026-11-22 · Seedream 5.0 · Person, body sheet: the « Ventre et torse » card on Auto (v1.8.0)
+
+**DOES NOT WORK** across both profiles (owner, 2026-11-22: « on y est pas du tout non ? »; one render, card on Auto, its text unchanged before and after this test (the v1.8.0 card as in the 2026-11-19 entries: `about a finger's width ... past the line of the upper abs`, `the torso about a quarter deeper from back to front than in image 1, all of the extra depth at the back`), on a body sheet from the v1.8.0 prompt with belly fat « Légère » and « Épais »). Measured in L against the legs, waist level: left profile depth +20% (0.51 to 0.62 L), the belly 0.06 L forward and the back 0.04 L out, the best back share so far (about 43%); right profile unchanged (front +0.01 L, back none). The belly fullest at the navel again. Front width unchanged, muscles kept. The two profiles now disagree, which a reference sheet cannot carry. **LEAD**: the edit worked on one profile only; the card's text was not changed. Owner's choice (« oui un bouton pour qu'on puisse l'enlever si besoin si je veux qu'elle ait une cicatrice sur la jambe gauche mais pas droite je dois le pouvoir »): a button in the card, used only by hand, that replaces one profile with the other flipped (PR #82); not for a mark on one side only.
+
+
+## 2026-11-19 · Seedream 5.0 · Person, body sheet: the « Ventre et torse » card's own settings
+
+**RULE** (owner, 2026-11-19: « on devrait pouvoir avoir plusieurs curseurs pour ça », then « fait ce qu'il faut »). Two chip rows in the card, Auto by default. « Bidon sous le nombril »: Aucun, Très léger `about half a finger's width` (new), Léger `about a finger's width`, Marqué `about two fingers' width`. « Épaisseur de profil »: Aucune, +10 % `about a tenth deeper`, +20 % `about a fifth deeper`, +33 % `about a third deeper`. Auto keeps the prompts as before: « Légère » a finger, « Visible » two fingers, « Épais » `about a quarter deeper`, « Fin » `about a fifth shallower`. Before, the pooch line read `about " + (2 === fatBelly ? "two fingers'" : "a finger's") + " width past the line of the upper abs` and the depth line `the torso about a quarter deeper`; after, `about " + SD_TORSO_POOCH[level] + " width ...` and `the torso about " + SD_TORSO_DEEP[percent] + " deeper`; belly fat from « Marquée » up now keeps `the upper abs kept exactly as soft as they are` too. The card stays once one of its own settings is set, even to none (its prompt box then asks for a choice). Also `as on a fit woman whose upper abs stay sharp` now names the person (man, woman or person). No setting for the back/front split: three wordings left it unchanged. **TO TEST**: « Très léger » for the owner's « un peu trop ».
+
+## 2026-11-19 · Seedream 5.0 · Person, body sheet: the arms forward in profile, then the « Ventre et torse » card on it (v1.6.1-pre)
+
+**WORKS**, the arms (owner's two new body sheets, 2026-11-19, `bras-profil` build, no comment on them). In both sheets and both profiles the arm hangs down the middle of the side, the hand beside the middle or front of the thigh, and the back line shows from the shoulder blade to the glute; before, the hand sat on the glute. The forearm does not hide the belly line. **LEAD**, the card on one of them (two renders, belly fat « Légère », « Épais »; owner: « pour le ventre ça peut marcher mais c un peu trop on devrait pouvoir avoir plusieurs curseurs pour ça »). Measured in L against the legs: the belly fullest below the navel now (`its fullest point halfway between the navel and the bottom's waistband` held), 0.05 to 0.07 L forward at that point in the left profile, 0.04 to 0.06 L in the right; with the back line free, the back gained 0.03 L in the left profile of both renders, about 0 in the right; waist depth +11 to +16% (left), +6 to +8% (right); front width +3 to +5%. A finger's width came out about as asked, which the owner finds a little too much.
+
+## 2026-11-19 · GPT Image 2.5 and Seedream 5.0 · Person and child, body sheets: the arm of the side views
+
+**RULE.** The hanging arm hid the back line in profile: every standing body sheet now ends its arms text with `; in the side views the arms hang slightly forward, the back line clear` (TO TEST). [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-19--gpt-image-25-and-seedream-50--person-and-child-body-sheets-the-arm-of-the-side-views)
+
+## 2026-11-19 · Seedream 5.0 · Person, body sheet: the card with the front line held (v1.6.1-pre, `ventre-torse-3`)
+
+**DOES NOT WORK / RULE.** The belly still moved forward and the back hardly gained: three wordings of the back/front split gave the same result, so text alone has reached its ceiling; the text stays. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-19--seedream-50--person-body-sheet-the-card-with-the-front-line-held-v161-pre-ventre-torse-3)
+
+## 2026-11-19 · Seedream 5.0 · Person, body sheet: the corrected « Ventre et torse » card (v1.6.1-pre)
+
+**WORKS in part / RULE.** Waist depth +19% but two thirds of it in front and a round belly; the depth line now puts all of it at the back and the pooch's fullest point below the navel. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-19--seedream-50--person-body-sheet-the-corrected--ventre-et-torse--card-v161-pre)
+
+## 2026-11-19 · Seedream 5.0 · Person, body sheet: the « Ventre et torse » card on the third render
+
+**DOES NOT WORK / RULE.** The depth line pushed the belly out a second time and the body came out softer; the depth now goes mostly to the back, and every muscle keeps its size and definition. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-19--seedream-50--person-body-sheet-the--ventre-et-torse--card-on-the-third-render)
+
+## 2026-11-19 · Seedream 5.0 · Person, body sheet: eighth render (v1.6.0), the card's pooch from « Visible » too
+
+**LEAD / RULE.** Large smooth muscles, a deeper trunk, the pooch barely there without retouche; the « Ventre et torse » card shows with belly fat « Visible » too. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-19--seedream-50--person-body-sheet-eighth-render-v160-the-cards-pooch-from--visible--too)
+
+## 2026-11-19 · Seedream 5.0 · Person, body sheet: the « Ventre et torse » retouche card
+
+**RULE.** Card « Retouche : ventre et torse » (button « Ventre »), shown with belly fat « Légère » or a torso depth: edits the torso only, the pooch about a finger's width past the upper abs, the depth as set. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-19--seedream-50--person-body-sheet-the--ventre-et-torse--retouche-card)
+
+## 2026-11-19 · GPT Image 2.5 and Seedream 5.0 · Person, body sheet: « Épaisseur du torse »
+
+**RULE.** « Épaisseur du torse (de profil) »: Auto, Fin (a shallow torso in profile) or Épais (a deep trunk, the waist nearly as deep as the chest), both engines. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-19--gpt-image-25-and-seedream-50--person-body-sheet--épaisseur-du-torse-)
+
+## 2026-11-19 · Seedream 5.0 · Person, body sheet: the pooch by a free retouch of the sheet
+
+**WORKS**, a little too much: « Retouche libre » on his best sheet drew a clear pooch in both profiles, more than his photo; next, the same retouch at half depth. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-19--seedream-50--person-body-sheet-the-pooch-by-a-free-retouch-of-the-sheet)
+
+## 2026-11-19 · Seedream 5.0 · Person, body sheet: sixth and seventh renders, the pooch, « 4 carreaux + ligne centrale »
+
+**DOES NOT WORK / RULE.** Three belly-fat texts drew no pooch on a muscular body: no more words, the retouch of the sheet instead; new abs style « 4 carreaux + ligne centrale », both engines. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-19--seedream-50--person-body-sheet-sixth-and-seventh-renders-the-pooch--4-carreaux--ligne-centrale-)
+
+## 2026-11-19 · Seedream 5.0 · Person, body sheet: fifth render, « Pleins et lisses » and the lead's pooch
+
+**LEAD.** « Pleins et lisses »: smooth arms and back, no cuts, arms thinner; the lead's pooch a slight rounding above the tanga, weaker than his photo; back dimples on Auto drawn, to test with « Aucune ». [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-19--seedream-50--person-body-sheet-fifth-render--pleins-et-lisses--and-the-leads-pooch)
+
+## 2026-11-19 · Seedream 5.0 and GPT Image 2.5 · Person, body sheet: large muscles without the cuts, « Aspect des muscles »
+
+**DOES NOT WORK / RULE.** « Discrets » on every zone still drew cut shoulders and back; new « Aspect des muscles »: « Pleins et lisses » keeps the sizes and reads every zone as « Discrets » (abs apart), full rounded muscles under a thin layer of soft fat. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-19--seedream-50-and-gpt-image-25--person-body-sheet-large-muscles-without-the-cuts--aspect-des-muscles-)
+
+## 2026-11-19 · Seedream 5.0 · Person, body sheet: third render, the lower-belly pooch not drawn, the line above the tanga
+
+**DOES NOT WORK / RULE.** The lower-belly pooch not drawn on a muscular body; a faint line above the tanga on all three renders; with belly fat « Légère » the Seedream lead says `a small, soft pooch of fat just below the navel`. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-19--seedream-50--person-body-sheet-third-render-the-lower-belly-pooch-not-drawn-the-line-above-the-tanga)
+
+## 2026-11-19 · Seedream 5.0 · Person, body sheet: the second render measured, and the self-review's fixes
+
+**DOES NOT WORK / REJECTED / RULE.** Short legs still at about 44% for 48% asked: no more words for leg length, a proportion guide next; the taller slit navel rejected; belly fat « Légère » with « Plat, lisse » says a firm, smooth upper stomach. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-19--seedream-50--person-body-sheet-the-second-render-measured-and-the-self-reviews-fixes)
+
+## 2026-11-19 · All · One final version, its number and date at the top
+
+**RULE.** PR #64 and the untitled « Agent 3D » prompts merged into one release; the header shows `vX.Y.Z · YYYY-MM-DD` on every build. No prompt changes. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-19--all--one-final-version-its-number-and-date-at-the-top)
+
+## 2026-11-19 · Seedream 5.0 and GPT Image 2.5 · Person, body sheet: second render, back dimples, serratus, belly fat, arms
+
+**DOES NOT WORK / RULE.** « Aucune » back dimples and serratus drew them anyway: both now say a smooth surface; belly fat « Légère » asks a small bulge below the navel; « Triceps » set apart from « Biceps »; arms from « Développés » said in the first sentence. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-19--seedream-50-and-gpt-image-25--person-body-sheet-second-render-back-dimples-serratus-belly-fat-arms)
+
+## 2026-11-19 · Seedream 5.0 · Person, headless body sheet: first render with the side settings, short legs
+
+**LEAD / DOES NOT WORK.** Side lines, central groove and V show but soft; the crotch at about 44% for 48% asked; « Coureur » with short legs no longer says long legs. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-19--seedream-50--person-headless-body-sheet-first-render-with-the-side-settings-short-legs)
+
+## 2026-11-19 · GPT Image 2.5 and Seedream 5.0 · Person, body sheet: side lines of the abs, obliques, lower-belly V, serratus
+
+**TO TEST.** Four Auto-by-default settings after the abs (side lines, obliques, lower-belly V, serratus), one positive line in both engines, hidden on a soft or fat belly and under the outfit parts that cover them. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-11-19--gpt-image-25-and-seedream-50--person-body-sheet-side-lines-of-the-abs-obliques-lower-belly-v-serratus)
+
+## 2026-10-29 · Blender agent and Seedream 5.0 · Person, both "Agent 3D" prompts without a title or a CONTEXT heading
+
+**RULE.** The two "Agent 3D" prompts open with their context line, no title or CONTEXT heading. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-29--blender-agent-and-seedream-50--person-both-agent-3d-prompts-without-a-title-or-a-context-heading)
+
+## 2026-10-29 · GPT Image 2.5 and Seedream 5.0 · Every sheet: a neutral 18% grey backdrop
+
+**RULE.** Every backdrop says `neutral 18% grey` (about sRGB 118, 118, 118, no tint), both engines: the renders had a blue, dark backdrop. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-29--gpt-image-25-and-seedream-50--every-sheet-a-neutral-18-grey-backdrop)
+
+## 2026-10-29 · Blender agent and Seedream 5.0 · Person, "Agent 3D : fesses": the bottom removed, the natural drop of the glutes
+
+**RULE.** A second Agent 3D panel in "Hanches" writes the owner's Blender prompt from the sheet: the bottom removed, the glutes lowered only to a ptosis grade read from the glute settings (Gonzalez 2006, À VALIDER), never lifted. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-29--blender-agent-and-seedream-50--person-agent-3d--fesses-the-bottom-removed-the-natural-drop-of-the-glutes)
+
+## 2026-10-29 · Seedream 5.0 · Person, step 4 "Final photo pass" on a bare body sheet
+
+**DOES NOT WORK / WORKS for one view.** An edit asking only for a photographic finish changed almost nothing (luma correlation 0.987), and the whole sheet asked as a new photograph no better; the back view alone, centred in a 16:9 frame, worked in three renders of three; the front view and a profile were refused by the platform. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-29--seedream-50--person-step-4-final-photo-pass-on-a-bare-body-sheet)
+
+## 2026-10-28 · Seedream 5.0 · Person, body sheet: fat zones at « Légère », and soft thighs never "lean"
+
+**DOES NOT WORK / RULE.** Fat zones at « Légère » showed no difference on a slim build said `slim` seven times; the thighs no longer say `lean` once the legs are soft. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-28--seedream-50--person-body-sheet-fat-zones-at--légère--and-soft-thighs-never-lean)
+
+## 2026-10-28 · Seedream 5.0 and Blender agent · Person, "Agent 3D": the bottom kept
+
+**DOES NOT WORK / RULE.** The edit changed the bottom; the context line now says only the top is removed and the Blender agent hides the top only. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-28--seedream-50-and-blender-agent--person-agent-3d-the-bottom-kept)
+
+## 2026-10-28 · Seedream 5.0 · Person, the "Agent 3D" text as an edit prompt: the domed areola, a guide image, then the puffy-areola wording
+
+**LEAD.** A clay guide image gave the areola dome but its color and look; each realism pass flattened it again. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-28--seedream-50--person-the-agent-3d-text-as-an-edit-prompt-the-domed-areola-a-guide-image-then-the-puffy-areola-wording)
+
+## 2026-10-28 · Seedream 5.0 · Person, the "Agent 3D" text as an edit prompt: the domed areola, third try
+
+**DOES NOT WORK.** The third wording gave no distinct areola dome; at this sheet's scale the relief spans 2 or 3 px, so the text has reached its ceiling. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-28--seedream-50--person-the-agent-3d-text-as-an-edit-prompt-the-domed-areola-third-try)
+
+## 2026-10-28 · Blender agent and Seedream 5.0 · Person, "Agent 3D": the prompt within 10,000 characters
+
+**RULE / TO TEST.** The « Agent 3D » prompt cut under the 10,000-character limit; every step, check and stop rule kept. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-28--blender-agent-and-seedream-50--person-agent-3d-the-prompt-within-10000-characters)
+
+## 2026-10-28 · Seedream 5.0 · Person, the "Agent 3D" text as an edit prompt: the domed areola, second try
+
+**DOES NOT WORK / RULE.** Still no areola dome; « Bombée » is now said by what each view shows, the side views first. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-28--seedream-50--person-the-agent-3d-text-as-an-edit-prompt-the-domed-areola-second-try)
+
+## 2026-10-28 · Seedream 5.0 · Person, the "Agent 3D" text as an edit prompt: nipples and areolas
+
+**DOES NOT WORK / RULE.** The « Agent 3D » text used as an edit prompt drew no areola dome; its context line now says each nipple and areola choice in plain words. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-28--seedream-50--person-the-agent-3d-text-as-an-edit-prompt-nipples-and-areolas)
+
+## 2026-10-28 · Blender agent · Person, "Agent 3D": areola relief and tubercles
+
+**RULE.** Two « Agent 3D » choices, Auto by default: « Relief de l'aréole » (Plate, En plateau, Bombée) and « Tubercules de Montgomery », geometry only, checked in V11. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-28--blender-agent--person-agent-3d-areola-relief-and-tubercles)
+
+## 2026-10-28 · Blender agent · Person, "Agent 3D": nipples and areolas
+
+**RULE.** "Mamelons" and "Aréoles" in the "Agent 3D" panel: Auto leaves the agent prompt unchanged; a type set adds published targets in millimetres (Lee 2008, Sanuki 2009, Demiröz 2021, Park 1999), À VALIDER. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-28--blender-agent--person-agent-3d-nipples-and-areolas)
+
+## 2026-10-28 · GPT Image 2.5 / Seedream 5.0 · Person, body sheet: tuberous bust, low placement, bust veins
+
+**RULE / TO TEST.** Bust options « Tubéreuse », « Basse » and « Veines du buste » for adults; an Auto that set every large bust low was rejected. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-28--gpt-image-25--seedream-50--person-body-sheet-tuberous-bust-low-placement-bust-veins)
+
+## 2026-10-28 · GPT Image 2.5 / Seedream 5.0 · v115 to v158 integration
+
+**RULE / TO TEST / DOES NOT WORK.** The owner's v158 merged three ways, this repository's places, faces, light and flows kept; the v128 "Discrets" abs on his very slim body to test; his edited render: crotch at 40% for 48%. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-28--gpt-image-25--seedream-50--v115-to-v158-integration)
+
 ## 2026-10-19 · Seedream 5.0 · Person, body reference · README example
 
-**LEAD.** The owner supplied [this four-view body sheet](realistic-body-seedream-5.jpg) and asked to highlight its body realism, identifying Seedream 5.0 as the image model. The image shows skin texture, natural folds and variations in tone; it is preserved unchanged for the README. Settings, the source prompt and the app release used were not provided; there is no before/after prompt comparison. This records one owner-selected example, not a general validation of every body setting or the current release. No prompt is changed.
+**LEAD.** An owner-selected four-view Seedream body sheet kept for the README; no prompt change. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-19--seedream-50--person-body-reference--readme-example)
 
 ## 2026-10-17 · GPT Image 2.5 / Seedream 5.0 · v114b integration
 
-**RULE.** Source: the owner's v114b ZIP, byte-identical rebuilt HTML and [unaltered lessons](sources/lecons_prompts_planches_seedance-v114b.md). Adult free outfit text replaces hidden garment choices on head/body and own-outfit retouches; empty/random text gives plain clothes. Named prints stay allowed. Vehicles use their described kind for staging, while this repository keeps its separate views and triptych. Face Character acts on Auto traits only, before Beauty; explicit traits, photo identity and children stay outside it. Auto/off keeps the established prompts.
-
-**RULE.** Retouch operations keep edited text and attachments; unavailable saved operations are normalized without destroying hidden personal text. Empty mobile Retouch opens its help and copies nothing. The house decor control also works in photo-only mode: grey staging changes the backdrop and light while preserving the house itself; separate views and photo attachments stay. Child options exclude grey/white hair, a receding hairline and heels without overwriting adult saves. Preserve animal body-first flow, calibrated lighting/ordinary faces, English default and copy-order guards.
-
-**DOES NOT WORK** in the supplied v114b, reproduced on both engines: changing only free outfit text falsely changed the copied-face signature. The integration excludes its new clothing line and logo exception from current and saved signatures, while actual identity/mark/Character changes still invalidate them. **TO TEST** in renders: the new outfit, vehicle and face-character wording. Local text/UI checks do not establish image quality or a model's filtering behavior.
+**RULE / DOES NOT WORK / TO TEST.** The owner's v114b merged: free outfit text, vehicle staging, Face Character on Auto traits; a free-outfit change no longer breaks the copied-face signature. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-17--gpt-image-25--seedream-50--v114b-integration)
 
 ## 2026-10-17 · GPT Image 2.5 / Seedream 5.0 · Photo head tracking
 
-**RULE.** PR #56: the v112 clothing-only line stays in the head prompt, but is excluded from current and saved face signatures. Tests cover unchanged old saves, outfit switches and real identity changes. No render result.
+**RULE.** PR #56: the clothing-only line stays in the head prompt, out of the face signatures. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-17--gpt-image-25--seedream-50--photo-head-tracking)
 
 ## 2026-10-17 · GPT Image 2.5 and Seedream 5.0 · v111/v112 integration
 
-**RULE.** Source: the owner's v112 ZIP and [unaltered lessons](sources/lecons_prompts_planches_seedance-v112.md). A person's photo can supply the clothes, or the Outfit tab can supply both sheets. Old saved garments keep priority. Photo-only keeps the photos unchanged; body/attachment help follows the clothes, reference outfit and body-source choices. GPT photo-only no longer requests a head sheet; neutral silhouette wording changes `typical adult adult` to `typical adult person`.
-
-**TO TEST** in renders: Seedream now offers people from photos and in 3D/2D, with GPT prose adapted to numbered images and no conversation instructions; children/babies keep their dressed builder with the chosen style. Keep the adult wording at 18–20. Automatic engine choices, calibrated prompts, animal body-first flow, object triptychs/separate views and saved personal retouches stay. Long prompts retain their warning. Text, save and UI tests do not prove image quality; no new image result is claimed.
+**RULE / TO TEST.** The owner's v112 merged: a photo can supply the clothes, Seedream people from photos and in 3D/2D, photo-only keeps the photos unchanged. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-17--gpt-image-25-and-seedream-50--v111v112-integration)
 
 ## 2026-10-16 · Seedream 5.0 · Person, male Canon head · explicit brows and jaw
 
-**RULE.** PR #55 review: explicit face, forehead, eyes, brows, nose, lips and jaw already stay outside the random-trait normalization. However, the general Canon sentence still added `a clearly defined jaw, thick natural eyebrows` beside a selected `soft jawline` or `thin eyebrows`. Those two general cues now appear only when their respective control is Auto; the explicit choices keep their own wording. The all-Auto Canon text stays identical. The acceptance test covers each manual choice separately and together, in both saved face generations, and preserves the other explicit traits. **TO TEST** in a render; this is a prompt-consistency fix, not a new image result.
+**RULE.** Canon's jaw and brow cues only with those controls on Auto. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-16--seedream-50--person-male-canon-head--explicit-brows-and-jaw)
 
 ## 2026-10-16 · GPT Image 2.5 and Seedream 5.0 · Child head · nose width and hidden adult Beauty
 
-**RULE.** PR #55 review: the child face builder used the old three-step nose dictionary, so the visible Very narrow and Very wide slider endpoints produced no nose description. They now use `very narrow nose` and `very wide nose`, matching the adult formatter. The saved adult Beauty at Plain or Homely also widened the child's nose through the shared prompt adjustment and displayed its adjustment badge. That shared rule now applies only to adults; the child keeps the chosen width, and returning to Person retains the adult Beauty value and its established adjustment. Regression cases cover both endpoints, reloads and adult-to-child-to-adult transitions on both models. **TO TEST** in a render; no image result is claimed.
+**RULE.** The child nose takes the full width scale; the adult Beauty never widens a child's nose. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-16--gpt-image-25-and-seedream-50--child-head--nose-width-and-hidden-adult-beauty)
 
 ## 2026-10-16 · GPT Image 2.5 and Seedream 5.0 · v110b integration from the owner's second line
 
-**RULE.** Source: the owner's `planches-seedance-pipeline_v110b_v52.zip`, its companion HTML and [unaltered French lessons](sources/lecons_prompts_planches_seedance-v110b.md). Rebuilding that ZIP reproduced the supplied HTML byte for byte. Its source chain continues the second v95 line imported in commit `42646b1`; this integration starts from repository main `e85632f`. The standalone HTML is a comparison witness, not a replacement for the maintained build chain. The source's statuses below are reported user results, not new image tests.
-
-**RULE.** Keep this repository's recalibrated ordinary faces and muscle/vein lighting, English default, object and animal photo sources on Seedream, body-first animal workflow, separate views, triptych and optional invisible mannequin. The source's older claims that Seedream has no animal mode or cannot use animal/object photos do not describe this repository. No calibrated face/light wording is replaced by the second line's older wording.
-
-- **TO TEST**, both models, adult body: Forte now starts with “obese, fat and heavy”; middle waist becomes very wide, middle hips/glutes/thighs one step fuller in the prompt only; explicit other settings stay. Belly cues apply only with Auto abs and without a narrow waist; slim biceps omit thick upper arms and “all over”. Slim random body details are replaced. The source's v97 weight estimate is imported. **DOES NOT WORK**, reported v96–v99 Seedream renders: successive weight and belly wording changes did not produce the requested belly projection. The v99 wording keeps the garment fully visible; the v98 wording hiding it stays out. **RULE:** do not promise a larger rendered belly or keep tuning this text without a new experiment; a silhouette guide remains **TO TEST**.
-- **REJECTED**, v100 conical-bust triangle wording: the source reports repeated refusals and withdrew it. It is not reintroduced. The source reports incomplete coverage by the triangle on conical forms as a remaining defect; another reference outfit is the documented alternative. This session did not test an image or establish a filter cause.
-- **TO TEST**, both models, head: explicit forehead height replaces random forehead cues; hair thickness, care and frizzy texture extend the hair controls. Auto keeps the previous text. Receding hair does not get contradictory random hairline traits. **TO TEST**, Seedream male Canon only: male face traits, clear skin and beard-shadow wording replace the shared random beauty traits; the repository's ordinary-face levels remain intact.
-- **TO TEST**, Seedream retouch/body: “Dress in my outfit” reads the Outfit tab live while preserving the approved body. A man's with-head body and “Dress” share a training top reaching the waistband and running tights; the woman's outfit stays. Edited retouch text is kept. Empty Free retouch still copies nothing.
-- **TO TEST**, Seedream “Combine head and body”: source v102 framing asks for 85% panel height, equal panels and a head one eighth of the figure. It replaces the older right-profile/skin-seam preset in this repository. **DOES NOT WORK** for head-size correction in the source's measured v102/v103 renders: roughly 6.5–6.8 heads, no gain over v101, despite the requested eight. This is the supplied framing wording, not a claim of fixed proportions. Expanding the body canvas upward by 25% is still **TO TEST**. Only three recognized unedited historical presets migrate; personal additions remain byte-for-byte. Their preset marker migrates too, preserving Free retouch behavior.
-- **TO TEST**, both models, animal: seeded individual head shapes are carried by the whole-animal reference and its optional head close-ups. A source photo keeps control of identity. The source's favorable comparison of GPT animal prompts used in Seedream is **LEAD**, since its tested sheets were not specified; it does not validate every current animal configuration.
-- **TO TEST**, both models, places/animals: fantasy elements become explicit defining features. A house may stand on a plain grey floor/backdrop with contact shadows. Photo-only prompts ignore stored fantasy settings. **RULE:** view selection applies to one-image-per-view cards, 1–4 selections; the triptych keeps its established three views. With Day and night, a separate night card uses the day view the user attaches. The source's single-image grids and two-view day/night cap are not imported, since the repository uses separate images. Saves without selections keep the old three-view flow. The extra rear-three-quarter tile preserves the old object viewpoint.
-- **TO TEST**, both models, Child/Baby: child ages 3–12 have separate face/body prompts and optional dressed headless body; the baby's single six-panel sheet is always a dressed nine-month-old. Adult body, beauty, makeup, reference outfit and photo controls do not enter these prompts. The source's English/French field filters and ordinary-word exceptions stay. Mode changes clear incompatible copied-head records; delayed copies cannot write a different kind of person's record. The source's v108 child head framing avoids importing the top's outfit into the body reference; no new render was made here.
-- **TO TEST**, both models, Image integration: the supplied still-image compositing prompt uses a base photo plus an asset and optional extra views, with position, orientation, scale and emitted light. The asset appears once; shadows match length relative to height, and grain/blur follow the base photo. Meaningful asset and placement are required to copy. Long fields can exceed the existing Seedream length recommendation; that counter remains visible.
-
-**RULE.** Local checks judge construction, text, controls and saved-state behavior only. The five supplied grids contain 894 fixed-randomness adult states; current main, not the archive's v106 captures, is the comparison baseline. New Child/Baby golden cases and acceptance tests run from the existing smoke command. Image quality, platform filters and video consistency remain **TO TEST**.
+**RULE / DOES NOT WORK / TO TEST.** The owner's v110b merged: this repository's calibrated faces, light and flows kept; reported v96 to v99 belly-projection wordings and the v102 head-size framing did not work; do not tune the belly text again without a new experiment. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-16--gpt-image-25-and-seedream-50--v110b-integration-from-the-owners-second-line)
 
 ## 2026-10-12 · GPT Image 2.5 and Seedream 5.0 · Person · the owner's second v95 line in the app (v1.2.0)
 
-**RULE.** The owner kept a second line of the tool outside this repository. It split from the first around v75 (both start from the v1 to v75 lessons at the bottom of this file) and reached its own v95 (`planches-seedance-pipeline_v95_v52.zip`, 2026-10-12). Its lessons are the section "Owner's second line" below. This release brings its changes into the app: where only that line changed a prompt, its text is now live. Where both lines changed the same thing, the merge kept:
-
-- Face, Beauty levels "Ordinaire" to "Ingrat": this repository's scale, recalibrated on renders (Seedream v80 and GPT v82 of the first line). The second line kept the v75 wording: the whole "Quelconque" sentence `A plain, forgettable face, the kind nobody notices in a crowd: features slightly out of proportion with each other, ...`, `A homely, unconventional face: ...` for "Ingrat", and `Flat, even frontal light like an ID or casting photo`. Those stay out; this repository's "Ordinaire" still opens with `A plain, forgettable face, the kind nobody notices in a crowd:`, then names its own features. The second line's v94 lettering fix (below) is added to the head and body prompts.
-- Seedream body light: the v1.1.2 rule (entry of 2026-10-11). The second line's v84 rule gives the hard light only from "Athlétique" or with a zone at "Marqués". On Seedream the two differ only when the veins show ("Visibles" or "Très marquées") and no zone is at "Marqués", in two cases:
-  - musculature "Faible" or "Légère": v84 writes the soft light; v1.1.2 writes "crisp shadows that bring out the veins; the muscles stay smooth" on a lean body whose zones at "Discrets" share one phrase, otherwise "crisp shadows on the muscles and veins";
-  - a lean "Athlétique" body (biceps and trapezius at neither "Développés" nor "Massifs") whose zones at "Discrets" share one phrase: v84 writes "crisp shadows on the muscles and veins", v1.1.2 the light for the veins alone.
-
-  With the veins showing, from "Athlétique" up in every other case, both write the same hard light.
-
-  The evidence conflicts: both were judged on nearly the same body (very slim, zones at "Discrets", visible veins), and both **WORK** (v84: shoulders, traps and arms clearly softer, two images; v1.1.2: « c bon ça marche avant »). Kept: v1.1.2, the one this repository tested, which keeps the veins the user wants. **TO TEST**: that body with each light. v84 now drives GPT's body light, which this repository had not changed; the lessons do not say its two images were GPT renders: **TO TEST** on GPT.
-- "Retouche libre": both lines added it. This repository's version stays (leaving a preset keeps a text the user wrote). From the second line: it is an operation of its own, so, empty, it copies nothing (its Copy buttons are off, on the card and in the mobile bar) instead of the default join. The second line cleared the text on every switch to it; here it clears only the text a preset put in the box (even after a setting changed that preset's wording), and keeps a text the user wrote or edited.
-- GPT body prompt, the head sheet: this repository's `four head close-ups: front, three-quarter, profile and back of the head`.
-- An engine nobody picked: the second line's v94 rule (it follows the subject live, so a reload never switches it). A saved GPT session that rule would never have saved counts as picked by hand and stays on GPT, as before: one from before the choice was recorded, or one an earlier build saved for a subject Seedream can do.
-- Seedream copy messages for a missing or changed head sheet: the second line's wording, which speaks of the copied head prompt.
-
-Default prompts: the only change is the default Seedream body (build "Moyenne"), which now gets `A normal, healthy layer of soft body fat: ...` (v78 below). The delivered page is not copied: the import commit rebuilds it byte for byte.
-
-Found in review, GPT with a source photo whose clothing is kept: the second line's v94 lettering fix did not reach this ending, so a tattoo reading a word was still followed by `No text, labels, numbers, watermarks or logos anywhere in the image, except any logo or print on the clothing taken from the photo.` on the head and body sheets. It now gets the lettering ending, followed by `, besides any logo or print on the clothing taken from the photo.` **TO TEST** in a render, like the v94 fix itself.
+**RULE** (v1.2.0). The owner's second v95 line merged into the app: this repository's recalibrated faces, the v1.1.2 Seedream body light, its "Retouche libre" (empty copies nothing), the four-close-up GPT head sheet, an engine nobody picked follows the subject. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-12--gpt-image-25-and-seedream-50--person--the-owners-second-v95-line-in-the-app-v120)
 
 ## 2026-10-11 · Seedream 5.0 · Person, headless body sheet · the test's three changes in the app (v1.1.2)
 
-**WORKS**, by the user's test of the prompt in the entry below, with its three changes: « c bon ça marche avant » (the render was not described). Now in the app, on Seedream only, in a person's body prompt:
-
-A lean body, below: musculature at "Athlétique" or less, and biceps and trapezius at neither "Développés" nor "Massifs".
-
-1. When the Muscles line has at least as many zones at "Discrets" as at "Présents" or "Marqués" (zones: shoulders, back, arms, legs, a man's chest, the abs when their style is Auto), its zones at "Discrets" no longer get one phrase each: one phrase opens the line, "barely visible muscles, no muscle bulk". Zones at "Présents" or "Marqués" keep their own. With fewer zones at "Discrets", the line is unchanged: one zone at "Discrets" among zones at "Présents" would otherwise read "barely visible muscles" next to defined muscles. On a body that is not lean, the phrase stops at "barely visible muscles", so as not to contradict the build.
-2. Pear bust: ", as often on lean athletic women" is gone.
-3. Light: on a lean body with at least one zone in the phrase of item 1, none at "Marqués", and veins at "Visibles" or "Très marquées", the hard light now reads "crisp shadows that bring out the veins; the muscles stay smooth". Otherwise unchanged: "crisp shadows on the muscles", and "and veins" when they show.
-
-The user tested only the settings of the entry below, with a single vertical groove for the abs, set to "Discrets". Other settings follow the same rules but are **TO TEST**: a zone at "Marqués" among zones at "Discrets", as many zones at "Discrets" as at "Présents" (they share the phrase), a man, a heavier build, abs with segments on Auto (their own "with clear shadow lines") next to the light of item 3. "no muscle bulk" goes against rule 6 below (a negated word is still a word), but it is the tested wording: keep it while it works. GPT Image 2.5 is unchanged, as none of this was tested on it.
+**WORKS** (v1.1.2, the user's test). On a lean Seedream body, zones at "Discrets" share one phrase (`barely visible muscles, no muscle bulk`), the pear bust loses `as often on lean athletic women`, marked veins get a light that brings them out with the muscles smooth; other settings **TO TEST**. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-11--seedream-50--person-headless-body-sheet--the-tests-three-changes-in-the-app-v112)
 
 ## 2026-10-11 · Seedream 5.0 · Person, headless body sheet · too muscular, not slim
 
-**TO TEST.**
-
-- Settings: woman, 27, 175 cm, Build "Très mince" (about 54 kg), lightly toned, muscle definition "Discrets" except the arms "Présents", veins "Très marquées", large pear-shaped bust, bikini.
-- Render: an athletic body, not slim: sculpted shoulders, back and arms, abs with horizontal lines; the bust round and full on top (the prompt asks hollow on top); the shoulders wider than the hips (the prompt asks the same width); the chin visible in two panels. The leg-to-torso ratio is as asked (crotch at about 43% from the collarbones down).
-- User: « les muscles trop présent, le corps trop musclé par rapport à ce que j'ai demandé ensuite j'ai dit mince c pas vraiment le cas ». The veins are wanted: « les veine j'en ai besoin si elles sont là c bien ».
-- Reading of the prompt: about ten cues push toward an athletic body, against five for slimness: "lightly toned"; "as often on lean athletic women" in the pear bust; the Muscles line names every zone even at "Discrets"; the abdomen groove; "Definition from leanness, not from muscle size"; "This definition never slims the breasts"; "high calves with long lower tendons, sturdy ankles, short, strong fingers"; the hard light, chosen because the veins are marked: "crisp shadows on the muscles and veins".
-- Test prompt given to the user, three changes:
-  1. Muscles line, the zones at "Discrets" replaced by one phrase: "Muscles: softly visible shoulder muscles, a softly toned back, a visible groove between biceps and triceps, lean, softly toned legs, slim upper arms, a flat trapezius line, a smooth upper chest." → "Muscles: barely visible muscles, no muscle bulk, a visible groove between biceps and triceps, slim upper arms, a flat trapezius line, a smooth upper chest."
-  2. Pear bust: ", as often on lean athletic women" removed.
-  3. Light: "crisp shadows on the muscles and veins" → "crisp shadows that bring out the veins; the muscles stay smooth".
-- Earlier lessons (section "Before v1.0.0" below) already record this failure: "a pear or bullet bust on a muscular body: very marked arms + 51 kg + a big bust → round bust and broad shoulders", with its workaround: lower the muscle definition, or a guide image; insisting in the text does not work. The hard light was validated only when the musculature is marked, not for veins alone. And "a negated word is still a word": change 1 says "no muscle bulk"; if the test fails, say it positively next (for example "slender, soft limbs with very little muscle"). The prompt has 586 words, under the 600 reported for Seedream.
-
-**REJECTED**, before any test: give marked veins the soft light instead of the hard one. It would have weakened the veins the user wants.
+**TO TEST**, then works as the entry above. About ten athletic cues outweighed five slim ones; a negated word is still a word; giving marked veins the soft light was **REJECTED**. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-11--seedream-50--person-headless-body-sheet--too-muscular-not-slim)
 
 ## 2026-10-10 · Seedream 5.0 · Person, retouch card · help of "Autres retouches" (v1.1.1)
 
-**WORKS.** Interface text only, no prompt change: the help above the box says what its text is for (your own retouch, in English or French; a preset's text, already in the prompt; nothing to write while "Combine head and body" is only the default), with a French example. User: « ok c tout bon là ».
+**WORKS** (v1.1.1). Interface text only: the help above "Autres retouches" says what its text is for. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-10--seedream-50--person-retouch-card--help-of-autres-retouches-v111)
 
 ## 2026-10-10 · GPT Image 2.5 and Seedream 5.0 · Object, clothing kept as in the photo · "On an invisible mannequin" (v1.1.0)
 
-**WORKS.** Optional, unticked by default. Ticked: SOURCE also allows "the presentation described below", and a PRESENTATION section asks for the invisible mannequin (ghost mannequin) in views 1 and 2 and the triptych's left and middle panels; view 3 and the right panel stay laid flat. User, after the release: « ok c bien » (the render was not described).
+**WORKS** (v1.1.0). Optional "On an invisible mannequin" for clothing kept as in the photo: views 1 and 2 on a ghost mannequin, view 3 laid flat. [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#2026-10-10--gpt-image-25-and-seedream-50--object-clothing-kept-as-in-the-photo--on-an-invisible-mannequin-v110)
 
 ## Owner's second line · lessons from tool versions v76 to v95
 
-Source: the owner's file `lecons_prompts_planches_seedance.md` (2026-10-12), its parts dated v76 and later, translated; its v1 to v75 part is the section below. Its statuses come from the owner's working session. Each quoted phrase was checked against the v1.2.0 build (`new/patched.js`): a note in brackets says whether it is live.
-
-### Content filters
-
-- Very generous bust blocked on Seedream in every outfit (v75, woman, 27, 175 cm, 54 kg). v76 `a heavy bust much larger than average`, then v77: still blocked (**DOES NOT WORK**). Cause isolated by three user tries, one setting changed at a time (fitted top and bike shorts): Generous + Tombante blocks; Very generous + Auto passes; Very generous + Auto + build Moyenne passes. The trigger was the Tombante text, not the size. v78 describes the same drop without `saggy`, `breasts`, `nipples`, `hanging` or `deflated`: `a large, heavy natural bust ... with a pronounced natural drop: ...` **TO TEST** [live]. **WORKS** (v78): Very generous + Auto + fitted top passes with "very large" and a cup letter: those words do not block on their own.
-- **RULE** (v85): never name underwear, even negated (`no cups, no padding, no underwire`): it pushes toward an unsupported or a supported look. Kept anyway: the loose top's `no padding, no underwire`, the text that passed 3 images out of 3 in v87; do not change it without a test (v92) [live].
-- **WORKS**, as a fact (v85): Seedream also filters the image after making it (shown about 15 seconds, then replaced by "sensitive content").
-- **RULE** (v86): at Very generous (cup H), a close-fitting top fails the image filter whatever the fabric (v84 to v86); the loose top passes most often (v80: 1 draw in 3; v84: 2 in 2).
-- **RULE**: never rework a prompt to get past Seedream's filter an image it already removed. The environment blocked such an attempt (a ribbed-knit top, not delivered).
-
-### Reference outfits
-
-- At Very generous, triangle + tanga becomes a loose sleeveless top + tanga (v79), and "Haut ajusté et cycliste" a loose top + bike shorts (v87). **WORKS** (3 images, v87): the loose top + bike shorts passes, the bust very large and low, its side visible through the armhole. v90, at the owner's request: the fitted top + bike shorts comes back next to it, drawn in red, with a warning once picked (Seedream often removes the image: run it several times or take the loose top) [live]. Its prompt is not reworked for the filter.
-- **RULE** (owner): the side of the bust seen through the loose top's armholes is wanted; do not tighten them. v89 `in the side views the wide armholes show the bare side of the bust and its full outline from the armpit down to its lowest point, so its size and its drop read clearly`: **WORKS** for the side (6 profile views in 6), not for the shape (see "Body") [live].
-- Nipples visible through the fitted top (v77) with `double-layered at the front and lying smooth over the bust so no detail shows through`: **DOES NOT WORK** [still live below Generous]. v85, a built-in lining: 1 draw in 3 passes, the top looks transparent and the bust supported: **DOES NOT WORK** [gone]. v86, from Generous: `heavyweight, matte, opaque cotton jersey`, `follows the size, shape and position of the bust like a regular T-shirt with a little ease, close but not skin-tight`, `its smooth, thick front bridging over the bust so no detail shows through` **TO TEST** [live]; at Very generous the image was made, then replaced (**DOES NOT WORK**).
-- v88, "Très mince": the women's Seedream tops (loose, fitted, with head) get `a lower, wider scoop neckline showing the collarbones, the breastbone and the first ribs under the thin skin, down to about a hand's width below the collarbones (never the bust itself)` [live]. 3 images passed, collarbones and breastbone visible on one; unknown whether the neckline did it or chance.
-- **DOES NOT WORK** (code review, v91): "Habiller" described another top than the with-head body sheet (`thin, stretchy ... like a second skin`, then `medium-weight ... double-layered`). As the with-head prompt follows image 2 where they differ, the "Très mince" neckline and the heavy jersey were lost that way. v92: one outfit text for both; "Habiller" adds only `body stays exactly as in image 1, every visible outline in place` [live], not tested in a render. A man's with-head top lies `over the chest`, no longer `over the bust` [live]. At Very generous, the red warning also shows on "Habiller", "Ajouter les têtes" and the with-head body sheet, with a fallback: the headless body sheet in the loose top, then "Assembler tête et corps" [live].
-
-### Body
-
-- Very generous rendered as Generous (v76, with the GPT prompt by mistake). v77, landmarks on both engines: still Generous (**DOES NOT WORK**). v78 `about an F to G cup`: bigger, not enough. v79 `about a G to H cup`, with `in the front view the bust fills the whole width of the chest, its outer sides bulging past the ribcage against the inner arms` and `in profile it projects forward from the ribcage by about the length of her hand, far beyond the stomach`; the shape guide image copies the size too. « on y est presque ». v80 `about an H cup`, `by a little more than the length of her hand`: the size **WORKS** (owner), 1 draw in 3 passes the filter [live, both engines].
-- Very generous + Tombante, a stronger drop (v80 to v89). v81 `with a strong natural drop ...` → a bullet shape (**DOES NOT WORK**: a pointing word gives a point). v82 `like a soft, half-filled pouch`, `fairly flat` → too small (**DOES NOT WORK**). **RULE**: never ask for less projection to get a drop; move the volume down. v83 `in profile the upper slope is long, flat and slightly hollow, and all the volume sits in a heavy, full lower part that projects well forward of the stomach`, `like a heavy, well-filled soft pouch` [live]. v89 result: round and full, the lowest point near the bottom of the ribs. **RULE**: the text has reached its ceiling for this shape on Seedream (v81 to v89 swing between too small and round): stop editing the text and use a shape guide image (a profile silhouette from a 3D model, for example MakeHuman).
-- Medium rendered small and Generous big and round (v75). v76 adds the step "Assez généreuse" between them, stored as 2.5 so that saved characters keep theirs [live]. GPT: `a fairly full bust, a little larger than average, its base covering most of the width of the chest in the front view` [live]. Seedream `(about a C to D cup)` rendered B to C (3 images, v90) and `(about a D cup)` alone changed nothing (v92, 3 images, profile measurements within the variation between draws): **DOES NOT WORK**. **RULE**: half a cup letter is not enough at this level. v93: `a fairly full bust, larger than average (about a D cup), its base covering most of the width of the chest in the front view` **TO TEST** [live]. `clearly larger than average` is not used: it is Generous's wording.
-- Moyenne and Très mince builds almost the same (v77). v78: Moyenne adds `A normal, healthy layer of soft body fat: no visible ribs or hip bones, a slight softness at the sides of the waist and on the upper arms.` (musculature up to Athlétique); Mince and Très mince no longer draw `soft, rounded knees`, Très mince no longer `sturdy ankles` **TO TEST** [live; the default Seedream body now has the Moyenne phrase].
-- No visible ribs at "Très mince" (v75). v76, both engines: `the ribs showing clearly under the thin skin wherever the torso is uncovered, along the sides of the ribcage and below the bust in the front view and along the flanks in the side views` **TO TEST** [live]. Limit: the reference tops cover the ribs; they can show only in triangle + tanga (21 and over) or bare-chested (a man).
-- "Légère" rendered too muscular (v83). Causes in the prompt: visible veins triggered the hard light; zones at "Discrets"; a very lean body; `square shoulders` drawn despite very narrow shoulders. v84: the hard light only from "Athlétique" or with a zone at "Marqués", otherwise `Soft key light from slightly above and in front, gentle fill: soft shadows on the muscles`; narrow shoulders no longer draw `square shoulders`. **WORKS** (2 images, both passed the filter): shoulders, traps and arms clearly softer, the bust size kept [shoulders live; the light live on GPT, while Seedream keeps the v1.1.2 rule: entry of 2026-10-12]. Under the loose top the Tombante drop stays unreadable: judge the shape with the fitted top.
-
-### Face, GPT and Seedream
-
-- **DOES NOT WORK** (GPT audits of v93, reproduced): with a photo source, a hidden Beauty level still changed GPT's head light and lens. v94: no effect with a photo. **RULE**: a hidden setting never acts on the prompt [live; this repository already had it].
-- **DOES NOT WORK**: a lettering tattoo asked in "Signes" (`a tattoo reading HELLO`) was followed by "No text". v94: when the marks ask for lettering (quotes, reading, says, name, initials, date, number, écrit, inscription, lettres, mot, prénom…), the end becomes `No captions, labels, panel numbers or watermark added to the image; the only lettering is the one the marks above describe.` (GPT adds `watermarks or logos`) **TO TEST** in a render [live].
-- **DOES NOT WORK**: Seedream, "Culturiste" with arms at "Marqués": `like a bodybuilder`, then `not bulky`. v94: `not bulky` on the arms only up to Athlétique [live].
-- **DOES NOT WORK**: GPT's body prompt called a person's head sheet `three head close-ups`. v94: four for a person [this repository already wrote it, with the views named].
-
-### Working method
-
-- Compare the prompts before and after on a grid of settings, with `Math.random` fixed (`tests/grab.py` and `tests/diffit.py` of the owner's zip). A grid without a reference outfit does not test the outfit text (v76 shipped with that hole). Grids must cover each branch (engine, sex, with or without head, body source): `bust` for a man with a head stayed hidden until a grid had that case.
-- An outside audit must compare files identified by their hash: the v93 audit compared with a "V90" that was not the delivered v90, so its "regressions" were old defects; the defects themselves were real.
-- **DOES NOT WORK** (v94 self-check): the lettering detector never matched « écrit »: in JavaScript, `\b` sees no word boundary before an accented letter. **RULE**: no `\b` next to an accented letter; test the French.
-- Two local HTML files open in the same Chromium share their storage (`file://`, tested): two builds of the tool overwrite each other's settings (key `fiche-perso-seedance-v1`).
-- The archive stored the accented file name without the UTF-8 flag (command-line `zip`): Python and Windows Explorer then read it as CP437. Since v95 the archive is built with Python's `zipfile`.
+**RULE / WORKS / DOES NOT WORK / TO TEST.** [Full entry, unchanged](PROMPT-LOG-ARCHIVE.md#owners-second-line--lessons-from-tool-versions-v76-to-v95): content filters (the Tombante wording blocked, not the size; never rework a prompt to get past Seedream's filter), reference outfits at Very generous, bust size and drop (the text reached its ceiling for the drop: use a shape guide image), builds, face fixes, and the working method (fixed-randomness grids, hashed files, no `\b` next to an accented letter). Read it before changing those prompts.
 
 ## Before v1.0.0 · lessons from tool versions v1 to v75
 
