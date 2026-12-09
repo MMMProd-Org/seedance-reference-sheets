@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
   <title id="title">Seedance Reference Sheets: same face, every shot</title>
-  <desc id="desc">Set a character up with sliders, copy the prompt, and get a clean reference sheet from GPT Image 2.5 or Seedream 5.0. One HTML file, no install, no account, no API key. On the right, the app's head sheet card with its Copy for Seedream 5.0 button and the start of its prompt.</desc>
+  <desc id="desc">Set a character up with sliders, copy the prompt, and get a clean reference sheet from GPT Image 2.6 or Seedream 5.0 Pro. One HTML file, no install, no account, no API key. On the right, the app's head sheet card with its Copy for Seedream 5.0 Pro button and the start of its prompt.</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; fill: #111111; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; fill: #374151; }
@@ -17,7 +17,7 @@
   <text x="58" y="304" font-size="92" font-weight="800" letter-spacing="-3" class="accent">Every shot.</text>
 
   <text x="64" y="362" font-size="22" class="muted">Set a character up with sliders. Copy the prompt.</text>
-  <text x="64" y="394" font-size="22" class="muted">Get a clean sheet from GPT Image 2.5 or Seedream 5.0.</text>
+  <text x="64" y="394" font-size="22" class="muted">Get a clean sheet from GPT Image 2.6 or Seedream 5.0 Pro.</text>
 
   <g font-size="16" font-weight="600">
     <rect x="64" y="428" width="112" height="36" rx="18" fill="#FFFFFF"/>

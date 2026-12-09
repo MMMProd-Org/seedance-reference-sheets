@@ -4802,6 +4802,69 @@ for _a, _b in [
 ]:
     assert src.count(_a) == 1, (src.count(_a), _a[:80])
     src = src.replace(_a, _b)
+# Engines (owner, 2026-12-09): GPT Image 2.6, Seedream 5.0 Pro (why it stays the reference, under the model switch) and Nano Banana 3, a
+# third choice that keeps t.model "seedream" and its prompts, with t.sdNano set and a notice on body blocks. Names in SD_ENG
+# (seedream_new.js); every displayed name is renamed last, in the whole script, translation dictionary included.
+import re
+_eng = dict(re.findall(r'(\w+): "([^"]+)"', re.search(r'var SD_ENG = \{([^}]*)\}', src).group(1)))
+assert set(_eng) == {'gpt', 'seedream', 'nano'}, _eng
+for _a, _b in [
+    ('    model: "seedream",\n    modelPick: 0,\n', '    model: "seedream",\n    modelPick: 0,\n    sdNano: 0,\n'),
+    ('''                                  "model" !== r &&
+                                  "modelPick" !== r &&''', '''                                  "model" !== r &&
+                                  "modelPick" !== r &&
+                                  "sdNano" !== r &&'''),
+    ('''        sdDst = "seedream" === t.model ? "Seedream 5.0" : "GPT Image 2.5",''', '''        sdDst = sdEngName(t),'''),
+    ('''                      ("seedream" === t.model ? "Seedream 5.0" : "GPT Image 2.5") +
+                      ". Règle ta planche, puis copie les prompts.",''', '''                      sdEngName(t) +
+                      ". Règle ta planche, puis copie les prompts.",'''),
+    ('''                      ("seedream" === t.model ? "Seedream 5.0" : "GPT Image 2.5") +
+                      ". Set up your sheet, then copy the prompts.",''', '''                      sdEngName(t) +
+                      ". Set up your sheet, then copy the prompts.",'''),
+    ('''h(sdMsg || sdT("Copié. Colle-le dans ", "Copied. Paste it into ") + ("seedream" === sdModel ? "Seedream 5.0." : "GPT Image 2.5."))''',
+     '''h(sdEngMsg(e, sdMsg, t) || sdT("Copié. Colle-le dans ", "Copied. Paste it into ") + sdEngName(e) + ".")'''),
+    ('''                    value: "seedream" === t.model ? "seedream" : "gpt",
+                    onChange: (e) => n((t) => ({ ...t, model: e, modelPick: 1 })),
+                    options: [
+                      ["gpt", "GPT Image 2.5"],
+                      ["seedream", "Seedream 5.0"],
+                    ],
+                  }),''', '''                    value: "seedream" === t.model ? (t.sdNano ? "nano" : "seedream") : "gpt",
+                    onChange: (e) => n((t) => ({ ...t, model: "nano" === e ? "seedream" : e, sdNano: "nano" === e ? 1 : 0, modelPick: 1 })),
+                    wrap: !0,
+                    options: [
+                      ["gpt", SD_ENG.gpt],
+                      ["seedream", SD_ENG.seedream],
+                      ["nano", SD_ENG.nano],
+                    ],
+                  }),
+                  (0, l.jsx)("p", {
+                    id: "sd-engine-why",
+                    className: "text-sm text-muted-foreground",
+                    style: { flexBasis: "100%" },
+                    children: sdT(
+                      "Pourquoi " + SD_ENG.seedream + " : dans nos tests, son rendu est de meilleure qualité et plus précis que celui de Seedream 5.5, qui n'applique pas les modifications demandées. Il reste notre référence. " + SD_ENG.nano + " s'en approche, sans l'égaler.",
+                      "Why " + SD_ENG.seedream + ": in our tests, its renders are of higher quality and more precise than Seedream 5.5's, which does not apply the changes asked for. It stays our reference. " + SD_ENG.nano + " comes close, without matching it.",
+                    ),
+                  }),
+                  "seedream" === t.model &&
+                    !!t.sdNano &&
+                    (0, l.jsx)("p", {
+                      id: "sd-nano-note",
+                      role: "note",
+                      className: "text-sm text-destructive",
+                      style: { flexBasis: "100%" },
+                      children: sdT(
+                        SD_ENG.nano + " reprend pour l'instant les prompts de " + SD_ENG.seedream + ", ajustés au fil des rendus. Il risque de bloquer plus souvent les planches corps : dans ce cas, passe sur " + SD_ENG.seedream + ". Il ramène aussi les corps extrêmes vers la moyenne (poire très marquée, fessiers très projetés, poitrine tombante, muscles très dessinés) : pour ces corps, utilise " + SD_ENG.seedream + ".",
+                        SD_ENG.nano + " uses " + SD_ENG.seedream + "'s prompts for now, to be adjusted as renders come in. It may block body sheets more often: if so, switch to " + SD_ENG.seedream + ". It also pulls extreme bodies toward the average (a very marked pear shape, very projected glutes, a dropped bust, sharp muscle definition): for those bodies, use " + SD_ENG.seedream + ".",
+                      ),
+                    }),'''),
+]:
+    assert src.count(_a) == 1, (src.count(_a), _a[:80])
+    src = src.replace(_a, _b)
+src = re.sub(r'(?<!guide )GPT Image 2\.5', _eng['gpt'], src)
+src = re.sub(r'Seedream 5\.0(?! Pro)', _eng['seedream'], src)
+src = re.sub(r'(?<!guide )Nano Banana(?! \d| Pro)', _eng['nano'], src)
 open('new/patched.js','w',encoding='utf-8').write(src)
 orig=open('original/Planches_de_référence_pour_Seedance.html',encoding='utf-8').read()
 assert orig.count('.bottom-24{bottom:6rem}')==1

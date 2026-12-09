@@ -8,6 +8,7 @@ import asyncio
 import difflib
 import json
 import pathlib
+import re
 import sys
 
 from playwright.async_api import async_playwright
@@ -44,7 +45,7 @@ async def capture(browser, html, states):
                 if not text.strip():
                     pre = page.locator("pre").nth(i)
                     assert await pre.get_attribute("data-out") == "iter", (index, i, "empty prompt")
-                    assert await pre.locator("xpath=../..").get_by_role("button", name="Copy for Seedream 5.0", exact=True).is_disabled(), (index, "empty active edit")
+                    assert await pre.locator("xpath=../..").get_by_role("button", name=re.compile(r"^Copy for Seedream 5\.0( Pro)?$")).is_disabled(), (index, "empty active edit")
             assert not errors, (index, errors)
             results[index] = texts
         await context.close()

@@ -9,6 +9,26 @@ var sdLang = "fr",
 function sdT(fr, en) {
   return "en" === sdLang ? en : fr;
 }
+/* owner, 2026-12-09 (« change GPT Image 2.5 par 2.6 », « on reste sur Seedream 5.0 Pro », « ajouter nano banana 3 qu'on personnalisera au
+   fur et à mesure des découvertes de soucis », « pour le moment nano banana réagit de la même façon que seedream »): the engines' names,
+   in one place (patch_new.py reads them here and renames every displayed name at the end of the build). Nano Banana is a third choice of
+   the model switch that keeps t.model "seedream" (same prompts, same rules) with t.sdNano set: only its name and its notice differ. */
+/* owner's render, 2026-12-09 (Nano Banana 3, a slim body with no cellulite asked: « il a tendance à faire de la cellulite alors qu'il y a
+   nulle part de la cellulite de marqué »; then, with the gravity sentence ending ", the skin over them smooth and even": « c mieux la
+   cellulite a disparu »): on Nano Banana 3 only, while cellulite is set to none (or for a man), said positively; a body-reference sheet with
+   cellulite set keeps it (review of PR #101) */
+function sdNanoSmooth() {
+  return !!e.sdNano && "seedream" === e.model && ("none" === e.cellulite || "m" === e.pres);
+}
+var SD_ENG = { gpt: "GPT Image 2.6", seedream: "Seedream 5.0 Pro", nano: "Nano Banana 3" };
+/* the copy messages name "Seedream" as the place to attach the images: with Nano Banana 3 selected, they name it instead */
+function sdEngMsg(t, m, k) {
+  /* card 3's join names its own destination (sdJoinFor), whatever the top switch: its message is kept (review of PR #101) */
+  return m && t.sdNano && "seedream" === t.model && !("iter" === k && "join" === sdOp(t)) ? m.replace(/\bSeedream\b(?! \d)/g, SD_ENG.nano) : m;
+}
+function sdEngName(t) {
+  return "seedream" === t.model ? (t.sdNano ? SD_ENG.nano : SD_ENG.seedream) : SD_ENG.gpt;
+}
 /* GPT audit of v1.14.1 (F07, reproduced by reading the save effect): a failed localStorage write (blocked storage, private window) was
    caught silently and every change was lost on reload. A visible banner says so and points to « Exporter »; it goes at the next
    successful save. Outside React: it must show even when the failure repeats on every render. */
@@ -2439,7 +2459,7 @@ function sdIntegTool(t, n, h) {
           (0, l.jsxs)("div", {
             className: "rounded-xl border p-3 text-sm",
             children: [
-              (0, l.jsx)("p", { className: "text-muted-foreground", children: sd ? "À joindre dans Seedream, dans cet ordre" : "À joindre dans GPT Image 2.5, dans cet ordre" }),
+              (0, l.jsx)("p", { className: "text-muted-foreground", children: sdT("À joindre dans ", "To attach in ") + sdEngName(t) + sdT(", dans cet ordre", ", in this order") }),
               (0, l.jsx)("p", { className: "font-semibold", children: "1. la plaque (photo du tournage) ; 2. l'asset ; 3 et suivantes, facultatif : d'autres vues du même asset." }),
               (0, l.jsx)("p", { className: "mt-1 text-muted-foreground", children: sd ? "Format : identique à l'image 1." : "Format : celui de l'image 1, à vérifier sur le résultat." }),
             ],
@@ -2453,7 +2473,7 @@ function sdIntegTool(t, n, h) {
             },
             className:
               "inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-base font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-40 tape-chip hover:brightness-105",
-            children: sd ? "Copier pour Seedream 5.0" : "Copier pour GPT Image 2.5",
+            children: sdT("Copier pour ", "Copy for ") + sdEngName(t),
           }),
           ready ? null : (0, l.jsx)("p", { className: "text-sm text-muted-foreground", children: "Remplis l'asset et l'emplacement." }),
           (0, l.jsx)("p", { className: "text-sm", children: sdLen(txt, sd) }),
@@ -2495,6 +2515,9 @@ function sdNanoJoin() {
    "GPT dans le choix"): a third model for "Assembler", GPT Image 2.5, with the Nano Banana text (image 1 as it is, the figure scaled
    down evenly, every flaw kept) plus what a GPT conversation needs: only the two attached images, the format, a measured check and a
    limit on retries, as in the GPT head and body prompts. Not yet checked on renders. */
+function sdStateNow() {
+  return e;
+}
 function sdGptJoin() {
   return "join" === sdOp(e) && "gpt" === e.sdJoinFor;
 }
@@ -6389,7 +6412,14 @@ function sdMus() {
     (d || rw().length) &&
     "low" !== e.bustShape &&
     "low" !== e.glutesShape &&
-    x.push("The " + sdList(so) + (so.length > 1 || /s$/.test(so[0]) ? " stay" : " stays") + " soft, shaped by gravity.");
+    x.push(
+      "The " +
+        sdList(so) +
+        (so.length > 1 || /s$/.test(so[0]) ? " stay" : " stays") +
+        " soft, shaped by gravity" +
+        (sdNanoSmooth() && so.some(function (z) { return "thighs" === z || "glutes" === z || "hips" === z; }) ? ", the skin over " + (so.length > 1 || /s$/.test(so[0]) ? "them" : "it") + " smooth and even" : "") +
+        ".",
+    );
   /* v157 (his render): never "not from muscle size" next to muscular legs or glutes set by their sliders */
   d && e.muscle <= 2 && "low" !== e.glutesShape && "low" !== e.bustShape && !sdFatList().length && !sdMusBig() && !sdForeBig() && !sdLegLead() && x.push("Definition from leanness, not from muscle size.");
   var sk = [];
@@ -9092,6 +9122,8 @@ function sdCard({ k: e, n: t, title: n, rows: r, text: a, disabled: o, disabledH
   var nb = "iter" === e && sdNanoJoin();
   nb && (D = "Nano Banana");
   "iter" === e && sdGptJoin() && (D = "GPT Image 2.5");
+  /* review of PR #101: with Nano Banana 3 picked at the top, card 3 written for Seedream still names Seedream */
+  "iter" === e && "join" === sdOp(sdStateNow()) && "seedream" === sdStateNow().sdJoinFor && (D = SD_ENG.seedream);
   var f = (0, s.useRef)(null),
     join = r && r[0] ? r[0][1] : null,
     rest = (r || []).slice(1);
